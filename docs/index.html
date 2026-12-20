@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Как создать мультсериал в Codex — Cartoon Studio и Remotion</title>
-<meta name="description" content="Cartoon Studio от skullkon — открытый навык для OpenAI Codex. Создайте героев, сохраните их для следующих серий и соберите мультфильм в MP4 с озвучкой и субтитрами.">
+<meta name="description" content="Cartoon Studio от skullkon — навык для OpenAI Codex. Посмотрите 2D-анимацию в браузере, сравните дубли и создайте свой мультсериал с постоянными героями.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <link rel="canonical" href="https://skullkon.github.io/cartoon-studio/">
 <link rel="alternate" hreflang="ru" href="https://skullkon.github.io/cartoon-studio/">
@@ -16,11 +16,11 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Как создать мультсериал в Codex — Cartoon Studio и Remotion">
 <meta property="og:url" content="https://skullkon.github.io/cartoon-studio/">
-<meta property="og:description" content="Cartoon Studio от skullkon — открытый навык для OpenAI Codex. Создайте героев, сохраните их для следующих серий и соберите мультфильм в MP4 с озвучкой и субтитрами.">
-<meta property="og:image" content="https://skullkon.github.io/cartoon-studio/preview.jpg">
+<meta property="og:description" content="Cartoon Studio от skullkon — навык для OpenAI Codex. Посмотрите 2D-анимацию в браузере, сравните дубли и создайте свой мультсериал с постоянными героями.">
+<meta property="og:image" content="https://skullkon.github.io/cartoon-studio/motion/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cartoon Studio · Кот и тучка">
+<meta property="og:image:alt" content="Последний экспресс · Драка на перроне">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="guide.css">
 <script type="application/ld+json">{
@@ -32,7 +32,7 @@
       "url": "https://skullkon.github.io/cartoon-studio/",
       "name": "Как создать мультсериал в Codex — Cartoon Studio и Remotion",
       "inLanguage": "ru",
-      "description": "Cartoon Studio от skullkon — открытый навык для OpenAI Codex. Создайте героев, сохраните их для следующих серий и соберите мультфильм в MP4 с озвучкой и субтитрами.",
+      "description": "Cartoon Studio от skullkon — навык для OpenAI Codex. Посмотрите 2D-анимацию в браузере, сравните дубли и создайте свой мультсериал с постоянными героями.",
       "mainEntity": {
         "@id": "https://skullkon.github.io/cartoon-studio/#software"
       },
@@ -46,9 +46,9 @@
       "name": "Cartoon Studio for Codex",
       "alternateName": "Мультстудия для Codex",
       "url": "https://skullkon.github.io/cartoon-studio/",
-      "description": "Cartoon Studio от skullkon — открытый навык для OpenAI Codex. Создайте героев, сохраните их для следующих серий и соберите мультфильм в MP4 с озвучкой и субтитрами.",
+      "description": "Cartoon Studio от skullkon — навык для OpenAI Codex. Посмотрите 2D-анимацию в браузере, сравните дубли и создайте свой мультсериал с постоянными героями.",
       "codeRepository": "https://github.com/skullkon/cartoon-studio",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "programmingLanguage": [
         "TypeScript",
         "JavaScript"
@@ -64,7 +64,9 @@
       "about": [
         "OpenAI Codex",
         "Remotion",
-        "2D animation"
+        "2D animation",
+        "SVG animation",
+        "Character rigging"
       ]
     },
     {
@@ -88,24 +90,31 @@
 <main>
 <div class="intro">
 <div>
-<div class="tag">OpenAI Codex &nbsp; / &nbsp; Remotion &nbsp; / &nbsp; v1.0.0</div>
+<div class="tag">OpenAI Codex &nbsp; / &nbsp; SVG &nbsp; / &nbsp; v1.1.0</div>
 <h1>Как сделать мультсериал в Codex</h1>
-<p><strong>Cartoon Studio</strong> («Мультстудия») — навык для OpenAI Codex. Вы выбираете стиль и персонажей, а Codex рисует сцены, связывает мимику с голосом и собирает видео через Remotion. Каждая серия сохраняется как MP4 и редактируемый проект.</p>
-<div class="links"><a class="primary" href="#install">Установить навык</a><a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Скачать ZIP</a><a href="#faq">Вопросы</a></div>
+<p><strong>Cartoon Studio</strong> рисует героев и анимирует их кодом. Опишите действие своими словами. Сравните дубли в браузере и сохраните персонажей для новой серии.</p>
+<div class="links"><a class="primary" href="#install">Установить навык</a><a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Скачать ZIP</a></div>
 </div>
 <figure>
-<video controls playsinline preload="none" width="540" height="960" poster="poster.jpg" aria-label="Кот и тучка">
-<source src="demo.mp4" type="video/mp4">
-<track kind="captions" src="ru.vtt" srclang="ru" label="Русский">
-<track kind="captions" src="en.vtt" srclang="en" label="English">
-</video>
-<figcaption><a href="#demo">Кот и тучка</a> · 7 секунд</figcaption></figure>
+<a href="motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/express-still.webp"><img src="motion/express.webp" width="800" height="450" alt="Трое на перроне. Смотреть «Последний экспресс»"></picture></a>
+<figcaption><a href="motion/express.html">Смотреть «Последний экспресс»</a> <span>9,25 с · 24 fps · ¼×</span></figcaption></figure>
 </div>
+<section id="motion">
+<h2>Как передать вес в анимации</h2>
+<p>В драке на перроне выберите «Разворот» и нажмите стрелку влево. На кадре 65 подошва касается челюсти. Кадр спустя голова уже отлетает назад. В двух сценах ниже можно переключать дубли на одном кадре и видеть, как меняется движение.</p>
+<div class="pair">
+<figure><a href="motion/parcel.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/parcel-still.webp"><img src="motion/parcel.webp" width="800" height="450" alt="Робот ловит посылку"></picture></a>
+<figcaption><a href="motion/parcel.html">Почта у моря</a><br>Выберите «Вес» и сравните положение ног робота.</figcaption></figure>
+<figure><a href="motion/ball.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/ball-still.webp"><img src="motion/ball.webp" width="800" height="450" alt="Отскок мяча"></picture></a>
+<figcaption><a href="motion/ball.html">Тяжёлый мяч</a><br>Посмотрите на скорость мяча перед касанием пола.</figcaption></figure>
+</div>
+<p><a href="https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/examples/motion">Исходники трёх сцен</a> · <a href="#demo">Пример со звуком на Remotion</a></p>
+</section>
 <section id="install">
 <h2>Как установить Cartoon Studio</h2>
 <p>Создайте папку для сериала на компьютере. Откройте её в Codex и отправьте это сообщение.</p>
 <pre><code>$skill-installer Установи Cartoon Studio из папки
-https://github.com/skullkon/cartoon-studio/tree/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
+https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
 <p>Откройте новый чат в той же папке. Если навык не появился, перезапустите Codex. <a href="https://github.com/skullkon/cartoon-studio/blob/main/README.md">Установка через ZIP и Codex CLI</a></p>
 </section>
 <section id="pilot">
@@ -114,9 +123,16 @@ https://github.com/skullkon/cartoon-studio/tree/v1.0.0/plugins/cartoon-studio/sk
 <ol><li><strong>Выберите стиль.</strong> Сравните три эскиза на одном сюжете. Если у вас уже есть рисунки, приложите их как образец.</li><li><strong>Соберите героев.</strong> Попросите показать дракона и именинника рядом. Утвердите пропорции, палитру, выражения лиц и голоса.</li><li><strong>Выберите тему.</strong> Попросите десять историй с этой парой. Сравните первый и последний кадр трёх лучших. Сохраните остальные идеи для следующих серий.</li><li><strong>Снимите пилот.</strong> Задайте длину и формат. Например, попросите 20 секунд для Shorts, три плана, звук и субтитры. Проверьте момент выдоха до финального рендера.</li></ol>
 </section>
 <section id="demo">
+<figure>
+<video controls playsinline preload="none" width="540" height="960" poster="poster.jpg" aria-label="Кот и тучка">
+<source src="demo.mp4" type="video/mp4">
+<track kind="captions" src="ru.vtt" srclang="ru" label="Русский">
+<track kind="captions" src="en.vtt" srclang="en" label="English">
+</video>
+</figure>
 <h2>Семь секунд анимации по кадрам</h2>
 <p>Кот просит тучку полить цветок. «Полей цветок!» — «Сейчас!» Над цветком раскрывается зонт. Дождь льёт на кота.</p>
-<p>Вместо речи звучат музыкальные сигналы. На кадре 103 слышен щелчок зонта, на 110-м начинается дождь. Измените паузу в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> и подстройте движение в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
+<p>Вместо речи звучат музыкальные сигналы. На кадре 103 слышен щелчок зонта, на 110-м начинается дождь. Измените паузу в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> и подстройте движение в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
 <p>Чтобы собрать пример без Codex, распакуйте ZIP и выполните команды в корне проекта.</p>
 <pre><code>node plugins/cartoon-studio/skills/cartoon-studio/scripts/studio.mjs demo demo-project
 cd demo-project

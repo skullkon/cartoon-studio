@@ -19,9 +19,9 @@ a:hover { color: #934121 }
 a:focus-visible, video:focus-visible { outline: 3px solid #bc4129; outline-offset: 4px }
 .brand { color: var(--ink); font-size: 1.15rem; letter-spacing: -.055em; font-weight: 900; text-decoration: none }
 .brand span { background: #ffc150; padding: .08em .25em; border-radius: .2em }
-.intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(13rem, 27%); gap: 7%; align-items: center; padding: 2.4rem 0; border-bottom: 1px solid var(--rule) }
+.intro { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 4%; align-items: center; padding: 2.4rem 0; border-bottom: 1px solid var(--rule) }
 h1,h2,h3 { letter-spacing: -.035em; line-height: 1.12; text-wrap: balance }
-h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); margin: .45em 0; letter-spacing: -.048em }
+h1 { font-size: clamp(2.15rem, 4vw, 3.05rem); margin: .45em 0; letter-spacing: -.048em }
 h2 { font-size: clamp(1.6rem, 3.2vw, 2.15rem); margin: 0 0 .7em }
 h3 { font-size: 1.23rem; margin: 1.6em 0 .4em }
 p { margin: .6rem 0 1rem }
@@ -39,11 +39,24 @@ p code, li code { font-size: .88em; background: #f3eadc; padding: .09em .2em }
 li { margin-bottom: .65rem; padding-left: .25rem }
 ol { padding-left: 1.3rem }
 li::marker { font-weight: 800; color: var(--link) }
+figure img { width: 100%; height: auto; display: block; border-radius: .55rem; background: #101c29 }
+figure > a { display: block }
+figcaption a { font-weight: 700 }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; margin: 1.35rem 0 }
+.pair img { aspect-ratio: 16/9; object-fit: cover }
+#demo figure { float: right; width: min(33%, 12rem); margin: .2rem 0 1.25rem 1.5rem }
+#demo pre { clear: both }
 @media(max-width: 740px){
   :root { font-size: 105% }
   header,footer { gap: .75rem }
   .intro { display: block; padding: 1.6rem 0 }
-  figure { max-width: 15rem; margin: 2rem auto 0 }
+  .intro figure { margin: 1.7rem auto 0 }
   section { margin: 2.3rem auto }
   .links { gap: .9rem }
 }
+@media(max-width: 540px){
+  .pair { grid-template-columns: 1fr }
+  #demo figure { float: none; width: 12rem; margin: 0 auto 1.5rem }
+}
+@media(max-width: 540px){ .intro figcaption a { display: block } }
+.intro figcaption span { display: inline-block; margin-inline-start: .35em }

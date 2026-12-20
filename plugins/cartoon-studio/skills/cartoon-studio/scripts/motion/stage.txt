@@ -1,0 +1,30 @@
+import {direct} from './stage/motion.mjs';
+import {drawAt} from './stage/draw.mjs';
+import {audit} from './stage/audit.mjs';
+const brief=/*brief*/;
+const shot=direct(brief),checks=[];
+audit(shot);
+if(shot.rig.kind==='biped'){
+ for(const i of [0,1]){
+ let from;
+ for(let f=0;f<=shot.last+1;f++){
+ if(f<=shot.last&&shot.poseAt(f).chain[i].planted)from??=f;
+ else if(from!==undefined){
+ if(f-1>from)checks.push({kind:'lock',a:'foot'+i,from,to:f-1,max:.001});
+ from=undefined;
+ }
+ }
+ }
+ if(brief.cue==='catch')checks.push({kind:'distance',a:'star',b:'palm',from:shot.contact+(shot.brief.exposure===2&&shot.contact%2?1:0),to:shot.last,max:.001});
+}else checks.push({kind:'speed',a:'sway',from:0,to:shot.last,max:45});
+export const scene={
+ title:brief.intent||brief.prompt||shot.rig.school, fps:24, frames:shot.last+1,
+ beats:[...new Set(shot.marks)].sort((a,b)=>a-b).map(f=>[f,'f '+f]),
+ poses:shot.marks.length+Object.values(brief.tracks??{}).reduce((n,a)=>n+a.length,0),
+ takes:[{name:'Постановка'}],checks,
+ sample(f){
+ const z=shot.poseAt(f);
+ const points=z.chain?{foot0:z.chain[0].leg.end,foot1:z.chain[1].leg.end,star:z.prop,palm:z.grip}:{sway:[z.angle,z.lag]};
+ return {svg:drawAt(shot,f),points};
+ }
+};

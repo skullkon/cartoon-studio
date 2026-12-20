@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to make a cartoon series with Codex and Remotion | Cartoon Studio</title>
-<meta name="description" content="Cartoon Studio by skullkon is an open-source OpenAI Codex skill for making 2D cartoons with recurring characters. Render a Remotion project with captions and audio to MP4.">
+<meta name="description" content="Cartoon Studio by skullkon is an open-source skill for OpenAI Codex. Watch code-drawn 2D animation, compare takes and create a cartoon series with a recurring cast.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 <link rel="canonical" href="https://skullkon.github.io/cartoon-studio/en/">
 <link rel="alternate" hreflang="ru" href="https://skullkon.github.io/cartoon-studio/">
@@ -16,11 +16,11 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="How to make a cartoon series with Codex and Remotion | Cartoon Studio">
 <meta property="og:url" content="https://skullkon.github.io/cartoon-studio/en/">
-<meta property="og:description" content="Cartoon Studio by skullkon is an open-source OpenAI Codex skill for making 2D cartoons with recurring characters. Render a Remotion project with captions and audio to MP4.">
-<meta property="og:image" content="https://skullkon.github.io/cartoon-studio/preview.jpg">
+<meta property="og:description" content="Cartoon Studio by skullkon is an open-source skill for OpenAI Codex. Watch code-drawn 2D animation, compare takes and create a cartoon series with a recurring cast.">
+<meta property="og:image" content="https://skullkon.github.io/cartoon-studio/motion/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cartoon Studio · The cat and the cloud">
+<meta property="og:image:alt" content="The Last Express · Fight on the platform">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../guide.css">
 <script type="application/ld+json">{
@@ -32,7 +32,7 @@
       "url": "https://skullkon.github.io/cartoon-studio/en/",
       "name": "How to make a cartoon series with Codex and Remotion | Cartoon Studio",
       "inLanguage": "en",
-      "description": "Cartoon Studio by skullkon is an open-source OpenAI Codex skill for making 2D cartoons with recurring characters. Render a Remotion project with captions and audio to MP4.",
+      "description": "Cartoon Studio by skullkon is an open-source skill for OpenAI Codex. Watch code-drawn 2D animation, compare takes and create a cartoon series with a recurring cast.",
       "mainEntity": {
         "@id": "https://skullkon.github.io/cartoon-studio/#software"
       },
@@ -46,9 +46,9 @@
       "name": "Cartoon Studio for Codex",
       "alternateName": "Мультстудия для Codex",
       "url": "https://skullkon.github.io/cartoon-studio/",
-      "description": "Cartoon Studio by skullkon is an open-source OpenAI Codex skill for making 2D cartoons with recurring characters. Render a Remotion project with captions and audio to MP4.",
+      "description": "Cartoon Studio by skullkon is an open-source skill for OpenAI Codex. Watch code-drawn 2D animation, compare takes and create a cartoon series with a recurring cast.",
       "codeRepository": "https://github.com/skullkon/cartoon-studio",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "programmingLanguage": [
         "TypeScript",
         "JavaScript"
@@ -64,7 +64,9 @@
       "about": [
         "OpenAI Codex",
         "Remotion",
-        "2D animation"
+        "2D animation",
+        "SVG animation",
+        "Character rigging"
       ]
     },
     {
@@ -88,24 +90,31 @@
 <main>
 <div class="intro">
 <div>
-<div class="tag">OpenAI Codex &nbsp; / &nbsp; Remotion &nbsp; / &nbsp; v1.0.0</div>
+<div class="tag">OpenAI Codex &nbsp; / &nbsp; SVG &nbsp; / &nbsp; v1.1.0</div>
 <h1>How to make a cartoon series in Codex</h1>
-<p><strong>Cartoon Studio</strong> is a skill for OpenAI Codex. Pick an art style and a cast, then work with Codex to draw scenes, animate characters to dialogue and render each episode with Remotion. You get an MP4 and an editable project.</p>
-<div class="links"><a class="primary" href="#install">Install the skill</a><a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Download ZIP</a><a href="#faq">FAQ</a></div>
+<p><strong>Cartoon Studio</strong> draws and animates characters in code. Describe an action, compare takes in your browser and bring your cast back for the next episode.</p>
+<div class="links"><a class="primary" href="#install">Install the skill</a><a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Download ZIP</a></div>
 </div>
 <figure>
-<video controls playsinline preload="none" width="540" height="960" poster="../poster.jpg" aria-label="The cat and the cloud">
-<source src="../demo.mp4" type="video/mp4">
-<track kind="captions" src="../ru.vtt" srclang="ru" label="Русский">
-<track kind="captions" src="../en.vtt" srclang="en" label="English" default>
-</video>
-<figcaption><a href="#demo">The cat and the cloud</a> · 7 seconds</figcaption></figure>
+<a href="motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../motion/express-still.webp"><img src="../motion/express.webp" width="800" height="450" alt="Three fighters on a platform. Play The Last Express"></picture></a>
+<figcaption><a href="motion/express.html">Play The Last Express</a> <span>9.25 s · 24 fps · ¼×</span></figcaption></figure>
 </div>
+<section id="motion">
+<h2>How to make motion feel heavy</h2>
+<p>Choose Turn in the fight scene and press the left arrow. The boot makes contact on frame 65. One frame later the head snaps back. In the two studies below, switch takes on the same frame to see what changed.</p>
+<div class="pair">
+<figure><a href="motion/parcel.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../motion/parcel-still.webp"><img src="../motion/parcel.webp" width="800" height="450" alt="A robot catches a parcel"></picture></a>
+<figcaption><a href="motion/parcel.html">Harbor Mail</a><br>Select Weight and compare the robot’s stance.</figcaption></figure>
+<figure><a href="motion/ball.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../motion/ball-still.webp"><img src="../motion/ball.webp" width="800" height="450" alt="A bouncing ball"></picture></a>
+<figcaption><a href="motion/ball.html">Heavy Ball</a><br>Watch the speed just before impact.</figcaption></figure>
+</div>
+<p><a href="https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/examples/motion">Source for all three scenes</a> · <a href="#demo">Remotion demo with sound</a></p>
+</section>
 <section id="install">
 <h2>How to install Cartoon Studio</h2>
 <p>Open an empty project folder in Codex on your computer. Paste this into the chat.</p>
 <pre><code>$skill-installer Install Cartoon Studio from
-https://github.com/skullkon/cartoon-studio/tree/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
+https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
 <p>Start a new chat in the same folder. Restart Codex if the skill does not appear. <a href="https://github.com/skullkon/cartoon-studio/blob/main/README.en.md">ZIP and Codex CLI instructions</a></p>
 </section>
 <section id="pilot">
@@ -114,9 +123,16 @@ https://github.com/skullkon/cartoon-studio/tree/v1.0.0/plugins/cartoon-studio/sk
 <ol><li><strong>Choose a look.</strong> Compare three treatments of the same scene. Attach your own reference drawings if you have them.</li><li><strong>Design your cast.</strong> Ask to see the dragon and the birthday guest side by side. Pick their proportions, colors, expressions and voices.</li><li><strong>Pitch stories.</strong> Ask for ten ideas featuring the pair. Compare the first and last shots of the top three and save the rest for later.</li><li><strong>Direct the pilot.</strong> Choose a duration and format. Try a 20-second Short with three shots, sound and captions. Preview the moment the dragon blows before rendering.</li></ol>
 </section>
 <section id="demo">
+<figure>
+<video controls playsinline preload="none" width="540" height="960" poster="../poster.jpg" aria-label="The cat and the cloud">
+<source src="../demo.mp4" type="video/mp4">
+<track kind="captions" src="../ru.vtt" srclang="ru" label="Русский">
+<track kind="captions" src="../en.vtt" srclang="en" label="English" default>
+</video>
+</figure>
 <h2>Inside the seven-second demo</h2>
 <p>A cat asks a cloud to water a flower. “Water the flower!” “Right away!” An umbrella opens over the flower. The rain soaks the cat.</p>
-<p>The characters communicate through musical chirps. The umbrella clicks at frame 103 and rain starts at 110. Change the timing in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> and match the action in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
+<p>The characters communicate through musical chirps. The umbrella clicks at frame 103 and rain starts at 110. Change the timing in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> and match the action in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
 <p>To render without Codex, extract the ZIP and run these commands from its root folder.</p>
 <pre><code>node plugins/cartoon-studio/skills/cartoon-studio/scripts/studio.mjs demo demo-project
 cd demo-project

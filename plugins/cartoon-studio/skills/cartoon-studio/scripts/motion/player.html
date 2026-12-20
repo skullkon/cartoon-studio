@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--title--></title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08121c;color:#fef3df;font:15px system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(96vw,1280px);padding:10px 0}header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}
+h1{font-size:clamp(16px,2.1vw,27px);margin:0}output{color:#abd2cc;font:14px monospace}#art{cursor:pointer;line-height:0}svg{display:block;width:100%;height:auto;max-height:calc(100svh - 200px);margin:auto}input{width:100%;margin:12px 0;accent-color:#ff935c}
+button,select{background:#1b3042;color:inherit;font:inherit;border:0;border-radius:4px;padding:.42em .72em;cursor:pointer}button:hover,select:hover{background:#385060}#play{background:#ff935c;color:#101922;min-width:5.2em}nav{margin-top:10px}nav button{font-size:13px;background:transparent;color:#a6dcd5;border:1px solid #26424d} [hidden]{display:none}
+@media(max-width:600px){main{font-size:13px}header,footer,nav{gap:4px}button,select{padding:.44em .55em}}
+</style>
+<main><header><h1></h1><output></output></header><div id="art"></div>
+<input type="range" aria-label="Кадр" step="1"><footer><button id="play">Пуск</button><button id="left" aria-label="Назад">←</button><button id="right" aria-label="Вперёд">→</button>
+<select aria-label="Скорость" id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<select id="take" aria-label="Дубль"></select><button hidden id="sound">Звук</button></footer><nav></nav></main>
+<script type="importmap">/*modules*/</script>
+<script type="module">
+import {scene as s} from /*entry*/;
+const [win,a,b]=/*settings*/, $=sel=>document.querySelector(sel), bar=$('input'),take=$('#take'),play=$('#play'),sound=$('#sound');
+$('h1').textContent=s.title;
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=a,frame=-1,last=performance.now(),fx,on=false;
+bar.min=a;bar.max=b;
+for(const i of new Set([0,win]))take.add(new Option(s.takes[i].name,i));
+take.value=win;take.hidden=!win;
+function show(live=false){
+ const f=Math.floor(t);if(f===frame)return;
+ if(live&&on)fx.tick(f<frame?f-1:frame,f);
+ frame=f;bar.value=f;$('#art').innerHTML=s.sample(f,s.takes[+take.value]).svg;
+ $('output').textContent='f '+f+' / '+b+'   ·   '+(f/s.fps).toFixed(2)+' с'
+}
+function state(){last=performance.now();play.textContent=playing?'Пауза':'Пуск';fx?.gate(playing&&on&&!document.hidden)}
+function jump(n){playing=false;t=Math.min(b,Math.max(a,n));show();state()}
+for(const [f,label] of s.beats)if(f>=a&&f<=b){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>jump(f);$('nav').append(btn)}
+take.onchange=()=>{frame=-1;show()};
+play.onclick=$('#art').onclick=()=>{playing=!playing;state()};
+bar.oninput=()=>jump(+bar.value);
+$('#left').onclick=()=>jump(frame-1);$('#right').onclick=()=>jump(frame+1);
+sound.hidden=!s.foley;sound.onclick=async()=>{fx??=s.foley();await fx.ctx.resume();on=!on;sound.textContent=on?'Выключить звук':'Звук';state()};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+ if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')play.click();else jump(frame+(e.code==='ArrowRight'?1:-1))}});
+document.onvisibilitychange=state;
+function loop(time){
+ if(playing&&!document.hidden){t=Math.min(frame+1.98,t+Math.max(0,time-last)*s.fps*Number($('#speed').value)/1000);if(t>=b+1)t-=b+1-a;show(true)}
+ last=time;requestAnimationFrame(loop)
+}
+show();state();requestAnimationFrame(loop)
+</script></html>

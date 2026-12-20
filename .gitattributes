@@ -1,0 +1,3 @@
+*.pdf binary
+docs/motion/*.html linguist-generated=true
+docs/en/motion/*.html linguist-generated=true

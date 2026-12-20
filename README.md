@@ -1,24 +1,39 @@
-<p align="center">
-  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Demo.mp4"><img src="docs/cartoon-studio.gif" width="100%" alt="Cartoon Studio. Кот просит тучку полить цветок. Тучка раскрывает над цветком зонт и поливает кота."></a>
-</p>
-
-<h1 align="center">Cartoon Studio для Codex · Как создать свой мультсериал</h1>
+<h1 align="center">Cartoon Studio · 2D-анимация в Codex</h1>
 
 <p align="center">
-  <strong>Придумайте своих героев один раз. Снимайте с ними новые серии в любом чате.</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip"><strong>Скачать ZIP</strong></a> ·
-  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Demo.mp4">Демо со звуком · 7 сек</a> ·
-  <a href="https://skullkon.github.io/cartoon-studio/">Пошаговая инструкция</a> ·
+  <a href="https://skullkon.github.io/cartoon-studio/motion/express.html"><strong>Смотреть драку со звуком</strong></a> ·
+  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Скачать ZIP</a> ·
+  <a href="https://skullkon.github.io/cartoon-studio/#install">Установка</a> ·
   <a href="README.en.md">English</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
-**Cartoon Studio («Мультстудия») от [skullkon](https://github.com/skullkon)** — открытый навык и плагин для OpenAI Codex. С ним можно сделать 2D-мультфильм по сценарию, а затем снять новые серии с теми же персонажами. Codex рисует героев в SVG, анимирует их и собирает видео через Remotion. Вы получаете **MP4, исходники, субтитры и отдельные дорожки звука**.
+<a href="https://skullkon.github.io/cartoon-studio/motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/express-still.webp"><img src="docs/motion/express.webp" width="100%" alt="Последний экспресс. На мокром перроне героиня в красном шарфе уклоняется от удара и разворачивается между двумя противниками."></picture></a>
 
-[Посмотреть пример с котом и тучкой и разобрать его по кадрам](https://skullkon.github.io/cartoon-studio/#demo) · [Как сохранить героев между сериями](https://skullkon.github.io/cartoon-studio/#faq)
+<p align="center"><strong>Последний экспресс</strong> · 9,25 секунды · 24 fps · <a href="https://skullkon.github.io/cartoon-studio/motion/express.html">Полная сцена и замедление ¼×</a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/motion/express">Исходники</a></p>
+
+**Cartoon Studio** — открытый навык для OpenAI Codex. Опишите сцену обычными словами. Codex рисует персонажей в SVG, ставит действие и показывает результат в браузере. Для сериала можно сохранить героев, стиль и голоса между выпусками.
+
+В «Последнем экспрессе» три героя делят один перрон. Откройте плеер, включите звук и выберите **«Разворот»**. Стрелками сравните кадры 65 и 66. Подошва ещё на месте, а голова уже отлетает назад.
+
+## Как показать вес в движении
+
+<table>
+<tr>
+<td width="50%"><a href="https://skullkon.github.io/cartoon-studio/motion/parcel.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/parcel-still.webp"><img src="docs/motion/parcel.webp" width="100%" alt="Почтовый робот принимает тяжёлую посылку"></picture></a></td>
+<td width="50%"><a href="https://skullkon.github.io/cartoon-studio/motion/ball.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/ball-still.webp"><img src="docs/motion/ball.webp" width="100%" alt="Мяч сжимается, отскакивает и замирает"></picture></a></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://skullkon.github.io/cartoon-studio/motion/parcel.html"><strong>Почта у моря ↗</strong></a><br>Нажмите «Вес» и смените дубль. У робота сгибаются ноги, а стопы остаются на месте. В обеих версиях семь поз.</td>
+<td valign="top"><a href="https://skullkon.github.io/cartoon-studio/motion/ball.html"><strong>Тяжёлый мяч ↗</strong></a><br>Включите ¼× и сравните падения. Во втором дубле мяч набирает скорость вплоть до касания пола.</td>
+</tr>
+</table>
+
+Все три сцены нарисованы и анимированы кодом. Их можно открыть без установки и ключей API. Для своей сцены попробуйте такой запрос.
+
+> $cartoon-studio Кот крадёт со стола тяжёлую кружку и едва не роняет её. Сыграй это без слов. Сделай кодом, проверь опору и хват. Покажи в HTML, как изменилось движение после правки.
+
+[12 художественных школ](showcase/Schools.pdf) · [Сборка ригов](plugins/cartoon-studio/skills/cartoon-studio/references/auto-rig.md) · [Как работает проверка](plugins/cartoon-studio/skills/cartoon-studio/references/motion-review.md) · [Кот и тучка на Remotion](https://skullkon.github.io/cartoon-studio/#demo)
 
 ## Как установить Cartoon Studio в Codex
 
@@ -26,7 +41,7 @@
 
 ```text
 $skill-installer Установи Мультстудию из этой папки GitHub:
-https://github.com/skullkon/cartoon-studio/tree/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio
+https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio
 ```
 
 Откройте в Codex пустую папку для сериала и начните новый чат. Если навык не появился, перезапустите Codex.
@@ -50,6 +65,17 @@ codex plugin add cartoon-studio@cartoon-workshop
 Выберите Мультстудию в списке плагинов. Для удаления плагина используйте `codex plugin remove cartoon-studio@cartoon-workshop`. При установке навыка отдельно удалите только его папку. Все свои сериалы храните за пределами установки.
 
 </details>
+
+## Как запустить драку без Codex
+
+Скачайте ZIP и откройте `Motion/express/play.html`. Чтобы собрать плеер из исходников, выполните в корне проекта с Node.js 20 или новее
+
+```sh
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs init express station
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs review station review --focus=65 --play
+```
+
+В `review/` появятся `play.html`, лист соседних кадров `poses.svg` и измерения в `report.json`. Измените сцену в `station/`, повторите вторую команду с новой папкой вывода и добавьте `--base=review/report.json`. Проверка отклонит рост числа поз или SVG-элементов. Она оценивает заданные точки контакта. Выразительность и плавность проверяйте при просмотре. Запускайте только доверенный код.
 
 ## Как сделать первый мультфильм по сценарию
 

@@ -74,6 +74,7 @@ try {
       language: null,
       audience: null,
       format: "vertical",
+      artMode: "code",
       style: null,
       cast: [],
       pilot: null,

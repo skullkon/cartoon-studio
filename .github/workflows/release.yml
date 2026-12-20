@@ -1,0 +1,32 @@
+name: Package Cartoon Studio 1.1
+on:
+  push:
+    tags: ['v1.1.0']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'skullkon/cartoon-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the skill and examples
+        run: |
+          test "v$(node -p "require('./plugins/cartoon-studio/.codex-plugin/plugin.json').version")" = "$GITHUB_REF_NAME"
+          node tools/gallery.mjs
+          git diff --exit-code --stat -- docs/motion docs/en/motion
+          for suite in looks schools rig stage motion; do
+            node "plugins/cartoon-studio/skills/cartoon-studio/scripts/$suite/check.mjs"
+          done
+      - name: Package the offline kit and test the installer
+        run: bash tools/pack.sh
+      - name: Publish the tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Cartoon Studio 1.1 · The Last Express" --notes-file tools/RELEASE.md Cartoon-Studio.zip Demo.mp4

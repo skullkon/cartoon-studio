@@ -1,20 +1,39 @@
-<p align="center">
-  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Demo.mp4"><img src="docs/cartoon-studio.gif" width="100%" alt="Cartoon Studio. A cat asks a cloud to water a flower. The cloud shelters the flower and soaks the cat."></a>
-</p>
+<h1 align="center">Cartoon Studio · 2D animation in Codex</h1>
 
-<h1 align="center">Cartoon Studio for Codex · Make a 2D cartoon series</h1>
-<p align="center"><strong>Design your cast once. Bring them back for the next episode.</strong></p>
 <p align="center">
-  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip"><strong>Download ZIP</strong></a> ·
-  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Demo.mp4">7-second demo with sound</a> ·
-  <a href="https://skullkon.github.io/cartoon-studio/en/">Step-by-step guide</a> ·
+  <a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html"><strong>Play the fight with sound</strong></a> ·
+  <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Download ZIP</a> ·
+  <a href="https://skullkon.github.io/cartoon-studio/en/#install">Installation</a> ·
   <a href="README.md">Русский</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
-**Cartoon Studio by [skullkon](https://github.com/skullkon)** is an open-source skill and plugin for OpenAI Codex. Turn a script into a 2D cartoon, then make more episodes with the same characters. Codex draws SVG artwork and animates it in Remotion. You get **an MP4, editable source files, subtitles and separate audio stems**.
+<a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/express-still.webp"><img src="docs/motion/express.webp" width="100%" alt="The Last Express. A woman in a red scarf ducks a punch and pivots between two opponents on a rain-soaked platform."></picture></a>
 
-[Watch the captioned demo and see how the shots work](https://skullkon.github.io/cartoon-studio/en/#demo) · [How to reuse your cast](https://skullkon.github.io/cartoon-studio/en/#faq)
+<p align="center"><strong>The Last Express</strong> · 9.25 seconds · 24 fps · <a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html">Full scene and ¼× playback</a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/motion/express">Source</a></p>
+
+**Cartoon Studio** is an open-source skill for OpenAI Codex. Describe a scene in plain language. Codex draws the cast in SVG, choreographs the action and plays it in your browser. Keep the same characters, art direction and voices across episodes.
+
+In *The Last Express*, three characters share one station platform. Open the player, enable sound and choose **Turn**. Step between frames 65 and 66 with the arrow keys. The boot holds its position while the head snaps back.
+
+## What makes a movement feel heavy?
+
+<table>
+<tr>
+<td width="50%"><a href="https://skullkon.github.io/cartoon-studio/en/motion/parcel.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/parcel-still.webp"><img src="docs/motion/parcel.webp" width="100%" alt="A mail robot catches a heavy parcel"></picture></a></td>
+<td width="50%"><a href="https://skullkon.github.io/cartoon-studio/en/motion/ball.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/ball-still.webp"><img src="docs/motion/ball.webp" width="100%" alt="A ball compresses, bounces and settles"></picture></a></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://skullkon.github.io/cartoon-studio/en/motion/parcel.html"><strong>Harbor Mail ↗</strong></a><br>Choose Weight and switch takes. The legs flex while the feet stay planted. Both takes use seven poses.</td>
+<td valign="top"><a href="https://skullkon.github.io/cartoon-studio/en/motion/ball.html"><strong>Heavy Ball ↗</strong></a><br>Compare the falls at ¼×. In the second take the ball keeps accelerating right up to impact.</td>
+</tr>
+</table>
+
+All three scenes use code for drawing and motion. Try them without installing anything or supplying API keys. For a new scene, start with this prompt.
+
+> $cartoon-studio A cat tries to steal a heavy mug from a table and almost drops it. Tell the story without dialogue. Animate it in code, check foot placement and grip, then show both takes in HTML.
+
+[12 art styles](showcase/Schools.pdf) · [Rigging guide in Russian](plugins/cartoon-studio/skills/cartoon-studio/references/auto-rig.md) · [Motion checks](plugins/cartoon-studio/skills/cartoon-studio/scripts/motion/audit.mjs) · [Cat and cloud in Remotion](https://skullkon.github.io/cartoon-studio/en/#demo)
 
 ## How to install Cartoon Studio in Codex
 
@@ -22,7 +41,7 @@ Paste this into Codex on your computer.
 
 ```text
 $skill-installer Install Cartoon Studio from this GitHub folder:
-https://github.com/skullkon/cartoon-studio/tree/v1.0.0/plugins/cartoon-studio/skills/cartoon-studio
+https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio
 ```
 
 Open a fresh project folder and start a new chat. Restart Codex if the skill does not appear. The reference material is in Russian. Ask Codex to work in your preferred language.
@@ -42,6 +61,17 @@ codex plugin add cartoon-studio@cartoon-workshop
 Select Cartoon Studio in your installed plugins. To remove the plugin, run `codex plugin remove cartoon-studio@cartoon-workshop`. Store your projects outside the installation directory.
 
 </details>
+
+## Run the fight without Codex
+
+Download the ZIP and open `Motion/express/play.en.html`. To rebuild the original Russian player, run these commands from the project root with Node.js 20 or later.
+
+```sh
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs init express station
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs review station review --focus=65 --play
+```
+
+Open `review/play.html` for playback, `poses.svg` for adjacent frames and `report.json` for measurements. Edit `station/`, repeat the second command with a fresh output folder and add `--base=review/report.json`. The check rejects increases in pose or SVG element counts. It measures the points you specify. Watch the result to judge acting and smoothness. Only run trusted scene code.
 
 ## How to make a cartoon from a script
 
