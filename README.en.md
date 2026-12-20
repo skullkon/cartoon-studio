@@ -17,6 +17,16 @@
 
 In *The Last Express*, three characters share one station platform. Open the player, enable sound and choose **Turn**. Step between frames 65 and 66 with the arrow keys. The boot holds its position while the head snaps back.
 
+## First Snow · from a painted pose to motion
+
+[![Six poses of a woman letting a kitten sniff her fingers before petting it](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow/sheet.jpg)](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow)
+
+One painted profile supplies the character. Code tilts her head, moves the curls and guides her fingers along the kitten’s crown. Canvas draws the kitten and park. Open the example’s `sheet.html` locally to draw six stills without installing packages.
+
+[Generation template](plugins/cartoon-studio/skills/cartoon-studio/references/first-snow.md#prompt) · [Artwork, code and pose checks](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow) · [Download main branch source](https://github.com/skullkon/cartoon-studio/archive/refs/heads/main.zip)
+
+> $cartoon-studio Use the First Snow technique for a watchmaker opening his hand to release a butterfly. Create a static illustration from my reference, animate the gesture in code and show a pose sheet.
+
 ## Who hides their surprise first?
 
 <a href="https://skullkon.github.io/cartoon-studio/en/motion/box.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/box-still.webp"><img src="docs/motion/box.webp" width="100%" alt="A rabbit hands a heavy chest to its keeper. They barely catch it in time."></picture></a>

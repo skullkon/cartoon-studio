@@ -17,6 +17,16 @@
 
 В «Последнем экспрессе» три героя делят один перрон. Откройте плеер, включите звук и выберите **«Разворот»**. Стрелками сравните кадры 65 и 66. Подошва ещё на месте, а голова уже отлетает назад.
 
+## Первый снег · от рисунка к движению
+
+[![Девушка даёт котёнку обнюхать пальцы и гладит его. Шесть поз.](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow/sheet.jpg)](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow)
+
+Для девушки понадобилась одна статичная иллюстрация в профиль. Код наклоняет голову, двигает пряди и ведёт кисть за макушкой котёнка. Котёнок и парк нарисованы на Canvas. Откройте `sheet.html` из папки примера локально, чтобы получить шесть рисунков без установки пакетов.
+
+[Метод и шаблон запроса](plugins/cartoon-studio/skills/cartoon-studio/references/first-snow.md) · [Рисунок, код и проверка поз](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow) · [Скачать исходники из main](https://github.com/skullkon/cartoon-studio/archive/refs/heads/main.zip)
+
+> $cartoon-studio В стиле «Первого снега» покажи, как часовщик раскрывает ладонь и выпускает бабочку. Подготовь статичную иллюстрацию героя по моему референсу, поставь жест кодом и покажи лист поз.
+
 ## Кто первым скрыл испуг?
 
 <a href="https://skullkon.github.io/cartoon-studio/motion/box.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/box-still.webp"><img src="docs/motion/box.webp" width="100%" alt="Заяц передаёт хранительнице тяжёлый ларец. Оба едва успевают его подхватить."></picture></a>

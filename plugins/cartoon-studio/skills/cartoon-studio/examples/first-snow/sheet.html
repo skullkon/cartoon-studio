@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первый снег · First Snow</title>
+<style>
+  body { margin: 0; background: #1e1b24; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 1650px; margin: auto; }
+  canvas { width: 100%; }
+  @media (max-width: 750px) { main { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<main aria-label="Первый снег · First Snow"></main>
+<script src="scene.js"></script>
+<script>
+  const art = new Image();
+  art.onload = () => {
+    const scene = firstSnow(art);
+    for (const second of scene.beats) {
+      const tile = document.createElement('canvas');
+      tile.width = tile.height = 600;
+      tile.title = second + ' s';
+      tile.setAttribute('aria-label', tile.title);
+      scene.frame(tile, second);
+      document.querySelector('main').append(tile);
+    }
+  };
+  art.onerror = () => { document.querySelector('main').textContent = 'Missing girl.png'; };
+  art.src = 'girl.png';
+</script>
+</html>

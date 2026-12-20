@@ -21,6 +21,8 @@ for cue in quiet showoff; do
   node "$skill/scripts/stage.mjs" build "$skill/examples/stage/$cue.json" "$base/Stage/$cue"
 done
 HOME="$work/home" node "$base/install.mjs"
+node "$work/home/.agents/skills/cartoon-studio/examples/first-snow/check.mjs"
+
 for check in motion/check motion/project-check stage/look-check; do
   node "$work/home/.agents/skills/cartoon-studio/scripts/$check.mjs"
 done
