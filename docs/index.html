@@ -48,7 +48,7 @@
       "url": "https://skullkon.github.io/cartoon-studio/",
       "description": "Cartoon Studio от skullkon — навык для OpenAI Codex. Посмотрите 2D-анимацию в браузере, сравните дубли и создайте свой мультсериал с постоянными героями.",
       "codeRepository": "https://github.com/skullkon/cartoon-studio",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "programmingLanguage": [
         "TypeScript",
         "JavaScript"
@@ -90,7 +90,7 @@
 <main>
 <div class="intro">
 <div>
-<div class="tag">OpenAI Codex &nbsp; / &nbsp; SVG &nbsp; / &nbsp; v1.2.0</div>
+<div class="tag">OpenAI Codex &nbsp; / &nbsp; SVG &nbsp; / &nbsp; v1.2.1</div>
 <h1>Как сделать мультсериал в Codex</h1>
 <p><strong>Cartoon Studio</strong> рисует героев и анимирует их кодом. Опишите действие своими словами. Сравните дубли в браузере и сохраните персонажей для новой серии.</p>
 <div class="links"><a class="primary" href="#install">Установить навык</a><a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Скачать ZIP</a></div>
@@ -115,13 +115,13 @@
 <figure><a href="motion/ball.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/ball-still.webp"><img src="motion/ball.webp" width="800" height="450" alt="Отскок мяча"></picture></a>
 <figcaption><a href="motion/ball.html">Тяжёлый мяч</a><br>Посмотрите на скорость мяча перед касанием пола.</figcaption></figure>
 </div>
-<p><a href="https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio/examples/motion">Исходники четырёх сцен</a> · <a href="#demo">Пример со звуком на Remotion</a></p>
+<p><a href="https://github.com/skullkon/cartoon-studio/tree/v1.2.1/plugins/cartoon-studio/skills/cartoon-studio/examples/motion">Исходники четырёх сцен</a> · <a href="#demo">Пример со звуком на Remotion</a></p>
 </section>
 <section id="install">
 <h2>Как установить Cartoon Studio</h2>
 <p>Создайте папку для сериала на компьютере. Откройте её в Codex и отправьте это сообщение.</p>
 <pre><code>$skill-installer Установи Cartoon Studio из папки
-https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
+https://github.com/skullkon/cartoon-studio/tree/v1.2.1/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
 <p>Откройте новый чат в той же папке. Если навык не появился, перезапустите Codex. <a href="https://github.com/skullkon/cartoon-studio/blob/main/README.md">Установка через ZIP и Codex CLI</a></p>
 </section>
 <section id="pilot">
@@ -139,7 +139,7 @@ https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/sk
 </figure>
 <h2>Семь секунд анимации по кадрам</h2>
 <p>Кот просит тучку полить цветок. «Полей цветок!» — «Сейчас!» Над цветком раскрывается зонт. Дождь льёт на кота.</p>
-<p>Вместо речи звучат музыкальные сигналы. На кадре 103 слышен щелчок зонта, на 110-м начинается дождь. Измените паузу в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> и подстройте движение в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
+<p>Вместо речи звучат музыкальные сигналы. На кадре 103 слышен щелчок зонта, на 110-м начинается дождь. Измените паузу в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.2.1/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> и подстройте движение в <a href="https://github.com/skullkon/cartoon-studio/blob/v1.2.1/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
 <p>Чтобы собрать пример без Codex, распакуйте ZIP и выполните команды в корне проекта.</p>
 <pre><code>node plugins/cartoon-studio/skills/cartoon-studio/scripts/studio.mjs demo demo-project
 cd demo-project

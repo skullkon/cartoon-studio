@@ -52,7 +52,7 @@ Paste this into Codex on your computer.
 
 ```text
 $skill-installer Install Cartoon Studio from this GitHub folder:
-https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio
+https://github.com/skullkon/cartoon-studio/tree/v1.2.1/plugins/cartoon-studio/skills/cartoon-studio
 ```
 
 Open a fresh project folder and start a new chat. Restart Codex if the skill does not appear. The reference material is in Russian. Ask Codex to work in your preferred language.

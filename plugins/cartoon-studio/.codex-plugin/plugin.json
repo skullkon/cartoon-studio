@@ -1,6 +1,6 @@
 {
   "name": "cartoon-studio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Рисуйте и анимируйте персонажей в Codex. 12 художественных школ, риги, проверка движений и сборка серий.",
   "skills": "./skills/",
   "interface": {

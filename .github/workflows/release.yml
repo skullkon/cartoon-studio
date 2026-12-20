@@ -1,7 +1,7 @@
-name: Package Cartoon Studio 1.2
+name: Package Cartoon Studio 1.2.1
 on:
   push:
-    tags: ['v1.2.0']
+    tags: ['v1.2.1']
 permissions:
   contents: read
 jobs:
@@ -29,4 +29,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Cartoon Studio 1.2 · Light as a Feather" --notes-file tools/RELEASE.md Cartoon-Studio.zip Demo.mp4
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Cartoon Studio 1.2.1 · Light as a Feather" --notes-file tools/RELEASE.md Cartoon-Studio.zip Demo.mp4

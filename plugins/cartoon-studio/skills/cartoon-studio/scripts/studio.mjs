@@ -12,19 +12,19 @@ function create(dir) {
   return dir;
 }
 function copy(src, dst) {
-  fs.cpSync(src, dst, {
-    recursive: true,
-    errorOnExist: true,
-    force: false,
-    filter: (p) => {
-      if (fs.lstatSync(p).isSymbolicLink())
-        throw Error("Remove symlink from source: " + p);
-      return (
-        !path.basename(p).startsWith(".") &&
-        !["node_modules", "qa", "out"].includes(path.basename(p))
-      );
-    },
-  });
+  // Templates share directories (such as src) but must never overwrite files.
+  const stat = fs.lstatSync(src);
+  if (stat.isSymbolicLink()) throw Error("Remove symlink from source: " + src);
+  if (!stat.isDirectory()) {
+    fs.copyFileSync(src, dst, fs.constants.COPYFILE_EXCL);
+    return;
+  }
+  fs.mkdirSync(dst, { recursive: true });
+  for (const name of fs.readdirSync(src)) {
+    if (name.startsWith(".") || ["node_modules", "qa", "out"].includes(name))
+      continue;
+    copy(path.join(src, name), path.join(dst, name));
+  }
 }
 function episode(dst, kind, canon, config) {
   create(dst);

@@ -52,7 +52,7 @@
 
 ```text
 $skill-installer Установи Мультстудию из этой папки GitHub:
-https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio
+https://github.com/skullkon/cartoon-studio/tree/v1.2.1/plugins/cartoon-studio/skills/cartoon-studio
 ```
 
 Откройте в Codex пустую папку для сериала и начните новый чат. Если навык не появился, перезапустите Codex.
