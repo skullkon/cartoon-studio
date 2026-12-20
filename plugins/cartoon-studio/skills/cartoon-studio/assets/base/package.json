@@ -1,0 +1,26 @@
+{
+  "name": "cartoon-episode",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "mix": "node mix.mjs",
+    "dev": "remotion studio src/index.tsx",
+    "check": "tsc --noEmit",
+    "frames": "node render.cjs frames",
+    "render": "node render.cjs video",
+    "qa": "node qa.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "5.3.1",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/bundler": "4.0.549",
+    "remotion": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0"
+  }
+}
