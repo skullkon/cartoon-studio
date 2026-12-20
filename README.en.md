@@ -2,18 +2,21 @@
   <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Demo.mp4"><img src="docs/cartoon-studio.gif" width="100%" alt="Cartoon Studio. A cat asks a cloud to water a flower. The cloud shelters the flower and soaks the cat."></a>
 </p>
 
-<h1 align="center">Cartoon Studio for Codex</h1>
+<h1 align="center">Cartoon Studio for Codex · Make a 2D cartoon series</h1>
 <p align="center"><strong>Design your cast once. Bring them back for the next episode.</strong></p>
 <p align="center">
   <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip"><strong>Download ZIP</strong></a> ·
   <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Demo.mp4">7-second demo with sound</a> ·
+  <a href="https://skullkon.github.io/cartoon-studio/en/">Step-by-step guide</a> ·
   <a href="README.md">Русский</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
-Cartoon Studio helps you develop an original animated series with Codex. Compare visual styles, create a cast, pitch stories and animate the pilot. Each episode includes an **MP4, editable Remotion project, subtitles and audio stems**. Your series folder carries character art, voice settings and story decisions across chats.
+**Cartoon Studio by [skullkon](https://github.com/skullkon)** is an open-source skill and plugin for OpenAI Codex. Turn a script into a 2D cartoon, then make more episodes with the same characters. Codex draws SVG artwork and animates it in Remotion. You get **an MP4, editable source files, subtitles and separate audio stems**.
 
-## Install
+[Watch the captioned demo and see how the shots work](https://skullkon.github.io/cartoon-studio/en/#demo) · [How to reuse your cast](https://skullkon.github.io/cartoon-studio/en/#faq)
+
+## How to install Cartoon Studio in Codex
 
 Paste this into Codex on your computer.
 
@@ -40,7 +43,7 @@ Select Cartoon Studio in your installed plugins. To remove the plugin, run `code
 
 </details>
 
-## Make your first short
+## How to make a cartoon from a script
 
 ```text
 $cartoon-studio Work in English. Let's make a cartoon about a tiny post office
@@ -54,6 +57,12 @@ Let me pick a style before we design the characters and plan the pilot.
 | Stories | “Save the cast. Pitch ten stories and show the opening and closing shots for your top three.” |
 | Pilot | “Animate the second idea as a 20-second vertical short. Include sound, captions, the MP4 and the editable project. Skip paid services.” |
 | Next episode | “Read the series bible and review the pilot. Keep the cast and voices. Pitch three new stories that work without dialogue.” |
+
+**Can I start with a ChatGPT script?** Yes. Save it in your project folder or paste it into Codex. Ask Codex to break it into shots and dialogue, show a storyboard and render a pilot. The workflow requires local file and command access.
+
+**How do I make an animated YouTube Short, Reel or TikTok?** Request a vertical 9:16 composition and short captions with word highlighting. For a landscape episode, request a 16:9 layout.
+
+## How to keep characters consistent across episodes
 
 Keep the whole project folder. Shared drawings live in `art/`, decisions in `bible.md` and pitches in `topics.tsv`. Each episode gets its own copy of the art. The cat and cloud are demo characters only.
 
