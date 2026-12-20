@@ -1,0 +1,49 @@
+:root {
+  --ink: #31203f;
+  --paper: #fffcf4;
+  --link: #046660;
+  --rule: #decfd0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 112.5%/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+header, main, footer { max-width: 62rem; width: 90%; margin: auto }
+header, footer, nav, .links { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap }
+header, footer { justify-content: space-between; padding: 1.15rem 0; font-size: .9rem }
+header { border-bottom: 1px solid var(--rule) }
+footer { border-top: 1px solid var(--rule); padding-bottom: 3rem }
+a { color: var(--link); text-underline-offset: .21em; text-decoration-thickness: .07em }
+a:hover { color: #934121 }
+a:focus-visible, video:focus-visible { outline: 3px solid #bc4129; outline-offset: 4px }
+.brand { color: var(--ink); font-size: 1.15rem; letter-spacing: -.055em; font-weight: 900; text-decoration: none }
+.brand span { background: #ffc150; padding: .08em .25em; border-radius: .2em }
+.intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(13rem, 27%); gap: 7%; align-items: center; padding: 2.4rem 0; border-bottom: 1px solid var(--rule) }
+h1,h2,h3 { letter-spacing: -.035em; line-height: 1.12; text-wrap: balance }
+h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); margin: .45em 0; letter-spacing: -.048em }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.15rem); margin: 0 0 .7em }
+h3 { font-size: 1.23rem; margin: 1.6em 0 .4em }
+p { margin: .6rem 0 1rem }
+.tag { color: var(--link); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase }
+.links { margin-top: 1.55rem; font-weight: 650 }
+.primary { display: inline-block; padding: .61rem 1rem; color: var(--paper); background: var(--ink); text-decoration: none; border-radius: .44rem }
+.primary:hover { color: var(--ink); background: #ffc150 }
+figure { margin: 0; text-align: center }
+video { display: block; width: 100%; aspect-ratio: 9/16; height: auto; border-radius: .85rem; background: var(--ink) }
+figcaption { font-size: .83rem; margin-top: .55rem }
+section { max-width: 43rem; margin: 3rem auto; scroll-margin-top: 1rem }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--ink); color: #ffefc9; border-radius: .5rem; padding: 1.15rem; font-size: .88rem; line-height: 1.55 }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere }
+p code, li code { font-size: .88em; background: #f3eadc; padding: .09em .2em }
+li { margin-bottom: .65rem; padding-left: .25rem }
+ol { padding-left: 1.3rem }
+li::marker { font-weight: 800; color: var(--link) }
+@media(max-width: 740px){
+  :root { font-size: 105% }
+  header,footer { gap: .75rem }
+  .intro { display: block; padding: 1.6rem 0 }
+  figure { max-width: 15rem; margin: 2rem auto 0 }
+  section { margin: 2.3rem auto }
+  .links { gap: .9rem }
+}
