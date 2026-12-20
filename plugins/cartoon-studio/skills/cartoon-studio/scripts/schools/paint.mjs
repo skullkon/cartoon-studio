@@ -12,7 +12,7 @@ export const e = (x, y, a, b, c, q, w) =>
   `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" ${style(c, q, w)}/>`;
 export const b = (x, y, a, h, c, r = 0, q, w) =>
   `<rect x="${x}" y="${y}" width="${a}" height="${h}" rx="${r}" ${style(c, q, w)}/>`;
-export const ray = (x, y, r, c, n = 4, k = 0.26) =>
+export const ray = (x, y, r, c, n = 4, k = 0.26, stroke, weight) =>
   p(
     'M' +
       Array.from({ length: n * 2 }, (_, i) => {
@@ -22,6 +22,8 @@ export const ray = (x, y, r, c, n = 4, k = 0.26) =>
       }).join('L') +
       'Z',
     c,
+    stroke,
+    weight,
   );
 export const rand = (i) => {
   const x = Math.sin((i + 12) * 91.73) * 48311;

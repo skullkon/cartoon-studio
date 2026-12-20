@@ -25,7 +25,6 @@ if (cmd === 'template') {
         ...report,
         marks: scene.marks,
         arrival: scene.arrival,
-        contact: brief.cue === 'catch' ? scene.contact : undefined,
         last: scene.last,
       }),
       'sheet.svg': board(false),

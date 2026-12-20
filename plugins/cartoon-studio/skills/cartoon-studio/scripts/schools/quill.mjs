@@ -73,7 +73,7 @@ export const sign = () =>
       rep(24, (i) => at(0, 0, l('M0 -76 v-23', K, 1.4), i * 15)),
   );
 
-export function rigHead(m, role, { blink = false } = {}) {
+export function rigHead(m, role, { blink = false, gaze = 0, gazeX = 0 } = {}) {
   const fox = role === 'fox';
   const eye = (x, r) =>
     at(
@@ -83,7 +83,8 @@ export function rigHead(m, role, { blink = false } = {}) {
         e(0, 0, 42, 44, Y) +
         (blink || m === 2
           ? l('M-30 6 Q0 -31 28 3', K, 10)
-          : e(10, -6, m === 1 ? 32 : 21, m === 3 ? 15 : m === 1 ? 33 : 27, K) + e(21, -16, 7, 7, W)) +
+          : e(10 + gazeX * 2, -6 + gaze * 1.4, m === 1 ? 32 : 21, m === 3 ? 15 : m === 1 ? 33 : 27, K) +
+            e(21 + gazeX * 2, -16 + gaze * 1.4, 7, 7, W)) +
         (m === 3 ? p('M-45 -38 L45 -38 42 6 -40 -18Z', K) : ''),
       r,
     );

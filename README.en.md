@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html"><strong>Play the fight with sound</strong></a> ·
+  <a href="https://skullkon.github.io/cartoon-studio/en/motion/box.html">Light as a Feather · 1.2</a> ·
   <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Download ZIP</a> ·
   <a href="https://skullkon.github.io/cartoon-studio/en/#install">Installation</a> ·
   <a href="README.md">Русский</a> ·
@@ -16,6 +17,16 @@
 
 In *The Last Express*, three characters share one station platform. Open the player, enable sound and choose **Turn**. Step between frames 65 and 66 with the arrow keys. The boot holds its position while the head snaps back.
 
+## Who hides their surprise first?
+
+<a href="https://skullkon.github.io/cartoon-studio/en/motion/box.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/box-still.webp"><img src="docs/motion/box.webp" width="100%" alt="A rabbit hands a heavy chest to its keeper. They barely catch it in time."></picture></a>
+
+**[Light as a Feather](https://skullkon.github.io/cartoon-studio/en/motion/box.html)** · 6 seconds · 24 fps · [Source](plugins/cartoon-studio/skills/cartoon-studio/examples/motion/box)
+
+Choose Slip and switch from Light as a Feather to Careful. Both takes use 17 key poses. Watch how far the chest drops and when the two characters dare to look at each other.
+
+Version 1.2 adds gaze targets, side-by-side take comparisons and visual markers for missed contacts. Nine styles carry costume details from the sketch into the rig.
+
 ## What makes a movement feel heavy?
 
 <table>
@@ -29,7 +40,7 @@ In *The Last Express*, three characters share one station platform. Open the pla
 </tr>
 </table>
 
-All three scenes use code for drawing and motion. Try them without installing anything or supplying API keys. For a new scene, start with this prompt.
+All four scenes use code for drawing and motion. Try them without installing anything or supplying API keys. For a new scene, start with this prompt.
 
 > $cartoon-studio A cat tries to steal a heavy mug from a table and almost drops it. Tell the story without dialogue. Animate it in code, check foot placement and grip, then show both takes in HTML.
 
@@ -41,7 +52,7 @@ Paste this into Codex on your computer.
 
 ```text
 $skill-installer Install Cartoon Studio from this GitHub folder:
-https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio
+https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio
 ```
 
 Open a fresh project folder and start a new chat. Restart Codex if the skill does not appear. The reference material is in Russian. Ask Codex to work in your preferred language.
@@ -61,6 +72,17 @@ codex plugin add cartoon-studio@cartoon-workshop
 Select Cartoon Studio in your installed plugins. To remove the plugin, run `codex plugin remove cartoon-studio@cartoon-workshop`. Store your projects outside the installation directory.
 
 </details>
+
+## Compare two takes
+
+In the extracted folder open `Motion/box/play.en.html`. To edit the scene, run these commands from the project root using Node.js 20 or later.
+
+```sh
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs init box handoff
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs review handoff comparison --all-takes --beats --focus=50 --marks --play
+```
+
+Open comparison/beats.svg to compare poses and comparison/play.html to play the scene. Use `init blank` for your own scene.
 
 ## Run the fight without Codex
 

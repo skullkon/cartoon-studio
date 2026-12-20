@@ -147,7 +147,7 @@ export function compare(run, base) {
   for (const k of ['poses', 'peakElements', 'elements']) if (run[k] > base[k]) extra.push(k);
   return extra;
 }
-export function review(s, start = 0, end = s.frames - 1, previous) {
+export function review(s, start = 0, end = s.frames - 1, previous, { all = false, pick = s.preferred } = {}) {
   validate(s);
   ensure(
     [start, end].every(Number.isInteger) && start >= 0 && end < s.frames && start <= end,
@@ -166,6 +166,10 @@ export function review(s, start = 0, end = s.frames - 1, previous) {
       JSON.stringify(scope) === JSON.stringify(previous.scope),
       'Для сравнения нужны одинаковые кадры, частота, склейки и правила',
     );
+  ensure(
+    pick === undefined || (Number.isInteger(pick) && pick >= 0 && pick < s.takes.length),
+    'Нет такого дубля (нумерация с 0)',
+  );
   const runs = [];
   let winner = null;
   for (const [i, take] of s.takes.entries()) {
@@ -173,10 +177,11 @@ export function review(s, start = 0, end = s.frames - 1, previous) {
     ensure(Number.isInteger(run.poses) && run.poses > 0, 'poses');
     run.extra = compare(run, previous?.runs[previous.winner ?? 0] ?? runs[0] ?? run);
     runs.push(run);
-    if (!run.failures.length && !run.extra.length) {
+    run.ok = !run.failures.length && !run.extra.length;
+    if (run.ok && (pick === undefined || pick === i) && winner === null) {
       winner = i;
-      break;
+      if (!all) break;
     }
   }
-  return { title: s.title, scope, runs, winner, ok: winner !== null };
+  return { title: s.title, scope, runs, all, pick, winner, ok: winner !== null };
 }

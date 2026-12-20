@@ -31,10 +31,26 @@ export function world() {
     rep(6, (i) => at(450 + i * 43, 460, p('M-18 25 L-9 -113 17 -71 30 55Z', S), 16)),
   ];
 }
+const lapels =
+  p('M115 208 L184 299 300 237 358 201 328 171 169 167Z', R) + p('M164 197 L193 261 272 220Z', W);
+const knuckles = p('M-86 -11 L-45 -65 41 -87 81 -52 94 18 42 72 -68 75Z', K);
+const fingers = p(
+  rep(4, (i) => 'M' + (-66 + i * 35) + ' ' + (-37 - i * 6) + 'l25 -8 9 62 -26 6Z'),
+  W,
+);
+export const costume = {
+  body: p('M79 285L100 184 169 161 319 157 375 182 402 300 368 370 113 370Z', K) + lapels,
+  pin: [235, 342],
+  cut: [143, 167],
+  arm: R,
+  shoe: K,
+  glove: R,
+  fist: knuckles + fingers,
+};
 export function actor(m) {
   const head = rigHead(m, 'native');
   const fist =
-    p('M-86 -11 L-45 -65 41 -87 81 -52 94 18 42 72 -68 75Z', K) +
+    knuckles +
     rep(4, (i) => at(-66 + i * 35, -45 - i * 6, p('M0 8 L25 0 34 62 8 68Z', i === 0 ? S : W))) +
     p('M-73 26 L13 11 56 33 -41 61Z', R) +
     cuts(-30, 37, 8, 17, K);
@@ -42,8 +58,7 @@ export function actor(m) {
     p('M-52 426 L11 214 110 167 302 151 404 234 459 440Z', K) +
     p('M-15 368 L43 235 151 200 47 313 38 400Z', R) +
     cuts(64, 265, 14, 121, S) +
-    p('M115 208 L184 299 300 237 358 201 328 171 169 167Z', R) +
-    p('M164 197 L193 261 272 220Z', W) +
+    lapels +
     at(211, 133, head, pick(m, 6, -11, 11, -6)) +
     p('M194 426 L265 301 386 279 442 346 382 420Z', R) +
     p('M210 412 L324 301 376 328 314 419Z', W) +
@@ -52,7 +67,7 @@ export function actor(m) {
 }
 export const sign = () => ray(480, 136, 72, K, 5, 0.34) + ray(480, 136, 34, R, 5, 0.44);
 
-export function rigHead(m, role, { blink = false } = {}) {
+export function rigHead(m, role, { blink = false, gaze = 0, gazeX = 0 } = {}) {
   const jaw = pick(m, 0, 29, -7, 4);
   const head =
     p('M-105 -69 L-19 -100 87 -77 103 -8 75 54 42 98 -84 86 -110 5Z', K) +
@@ -68,8 +83,8 @@ export function rigHead(m, role, { blink = false } = {}) {
           ? l('M-14 0h28', K, 5)
           : pick(
               m,
-              b(-16, -3, 31, 9, K),
-              e(0, 0, 12, 16, K),
+              b(-16 + gazeX, -3 + gaze * 0.65, 31, 9, K),
+              e(gazeX, gaze * 0.65, 12, 16, K),
               l('M-10 4l10 -12 12 9', K, 7),
               l('M-16 -7 l30 10', K, 10),
             )) + p('M-26 -21 L12 -31 24 -14 -21 -7Z', K),

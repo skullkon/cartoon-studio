@@ -26,6 +26,9 @@ export function world() {
     rep(7, (i) => at(i * 128 - 67, 459, e(0, 0, 94, 58, '#429f93') + petal(-29, -40, 1.1), i % 2 ? 9 : -11)),
   ];
 }
+const hoodie = (fox) =>
+  e(232, 293, 98, 65, D) + b(179, 298, 107, 48, fox ? W : Y, fox ? 5 : 20) + l('M188 315 q48 27 89 0', D, 4);
+export const costume = { body: hoodie(false), pin: [232, 310], cut: [90, 80], arm: D, leg: D, shoe: K };
 export function actor(m, role) {
   const fox = role === 'fox';
   const arms = rep(2, (i) =>
@@ -39,9 +42,7 @@ export function actor(m, role) {
     (fox ? tail : '') +
     e(175, 351, 49, 26, K) +
     e(295, 351, 49, 26, K) +
-    e(232, 293, 98, 65, D) +
-    b(179, 298, 107, 48, fox ? W : Y, fox ? 5 : 20) +
-    l('M188 315 q48 27 89 0', D, 4) +
+    hoodie(fox) +
     arms +
     at(228, pick(m, 177, 183, 181, 189), face, pick(m, -8, 2, 9, -3), 1, m === 1 ? 1.06 : 0.99) +
     (fox ? l('M157 275 Q241 307 306 266', R, 17) : '')
@@ -62,14 +63,14 @@ export const sign = () =>
   ray(553, 73, 18, W) +
   ray(547, 221, 11, W);
 
-export function rigHead(m, role, { blink = false } = {}) {
+export function rigHead(m, role, { blink = false, gaze = 0, gazeX = 0 } = {}) {
   const fox = role === 'fox';
   const eye = (x) =>
     blink
       ? l('M' + (x - 12) + ' 0h24', K, 6)
       : at(
-          x,
-          0,
+          x + 1.8 * gazeX,
+          gaze,
           pick(
             m,
             e(0, 0, 12, 17, K) + e(4, -5, 4, 5, W),

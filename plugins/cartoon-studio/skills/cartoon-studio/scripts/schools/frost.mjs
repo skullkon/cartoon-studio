@@ -32,14 +32,27 @@ export function world() {
       at(-31, 458, berg(0, -71, 0.8)),
   ];
 }
+const body =
+  p('M96 334 L83 257 141 168 260 155 336 252 286 334Z', W) +
+  p('M83 257 L142 168 167 250 96 334Z M260 155 L226 247 335 252Z', A) +
+  p('M83 257 L167 250 139 348 116 347Z', G) +
+  p('M146 343 L165 248 230 261 253 362 135 362Z', W) +
+  p('M165 248 L209 277 146 343Z M287 223 L318 238 340 350 280 351Z', A);
+const scarf =
+  p('M172 150 L218 202 303 207 286 231 204 226 118 201 29 212 65 193 30 180 153 184Z', R) +
+  p('M119 201 L153 184 204 226Z', '#b8363e');
+export const costume = {
+  body,
+  pin: [211, 296],
+  cut: [110, 135],
+  scarf: at(-204, -210, scarf),
+  arm: W,
+  leg: W,
+  shoe: W,
+  glove: W,
+};
 export function actor(m, role) {
   const fox = role === 'fox';
-  const body =
-    p('M96 334 L83 257 141 168 260 155 336 252 286 334Z', W) +
-    p('M83 257 L142 168 167 250 96 334Z M260 155 L226 247 335 252Z', A) +
-    p('M83 257 L167 250 139 348 116 347Z', G) +
-    p('M146 343 L165 248 230 261 253 362 135 362Z', W) +
-    p('M165 248 L209 277 146 343Z M287 223 L318 238 340 350 280 351Z', A);
   const wing = at(
     284,
     251,
@@ -55,15 +68,14 @@ export function actor(m, role) {
     body +
     wing +
     at(251, 156, head, pick(m, -4, -15, 6, 2)) +
-    p('M172 150 L218 202 303 207 286 231 204 226 118 201 29 212 65 193 30 180 153 184Z', R) +
-    p('M119 201 L153 184 204 226Z', '#b8363e') +
+    scarf +
     (fox ? at(213, 275, b(-32, -22, 64, 44, W, 0, K, 3) + l('M-32 -22 L0 4 32 -22', K, 3), 14) : '')
   );
 }
 export const sign = () =>
   at(483, 140, ray(0, 0, 64, R, 5, 0.47) + rep(5, (i) => at(0, 0, p('M0 0 L0 -64 18 -24Z', Y), i * 72)), 13);
 
-export function rigHead(m, role, { blink = false } = {}) {
+export function rigHead(m, role, { blink = false, gaze = 0, gazeX = 0 } = {}) {
   const fox = role === 'fox';
   const mask =
     p('M-87 -122 L-5 -81 57 -125 82 -31 141 -17 118 18 42 57 -45 63 -107 -14 -66 -9Z', R) +
@@ -84,8 +96,8 @@ export function rigHead(m, role, { blink = false } = {}) {
       ? l('M24 -26 h27', K, 5)
       : pick(
           m,
-          e(38, -26, 6, 7, K),
-          e(38, -28, 11, 15, K) + e(42, -34, 3, 3, W),
+          e(38 + gazeX * 1.3, -26 + gaze, 6, 7, K),
+          e(38 + gazeX * 1.3, -28 + gaze, 11, 15, K) + e(42 + gazeX * 1.3, -34 + gaze, 3, 3, W),
           l('M22 -22 L36 -35 50 -29', K, 6),
           l('M19 -36 L49 -23', K, 7),
         )) +

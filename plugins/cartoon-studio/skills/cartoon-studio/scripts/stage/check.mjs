@@ -4,6 +4,22 @@ import { assemble, template } from './assemble.mjs';
 import { direct } from './motion.mjs';
 import { drawAt } from './draw.mjs';
 import { audit } from './audit.mjs';
+import { dist } from '../rig/solve.mjs';
+
+function checkContact(scene, report) {
+  const { contact, plannedContact, poseAt, marks } = scene;
+  assert.equal(report.plannedContact, plannedContact);
+  assert.equal(report.contact, contact);
+  assert.equal(contact, Math.ceil(plannedContact / scene.brief.exposure) * scene.brief.exposure);
+  assert.equal(marks[5], contact);
+  assert(marks.every((f) => poseAt(f).t === f));
+  const before = poseAt(contact - 1),
+    at = poseAt(contact);
+  assert(dist(before.prop, before.grip) > 0.001);
+  assert(dist(at.prop, at.grip) <= 0.001);
+  assert(report.maxErrorPx.gripError <= 0.001);
+}
+
 let cases = 0,
   samples = 0;
 for (const { id: school, fox } of schools)
@@ -15,7 +31,10 @@ for (const { id: school, fox } of schools)
           const brief = { school, role, gait, reaction, steps, cue: biped ? 'catch' : 'star' };
           const scene = direct(brief),
             report = audit(scene);
+          const held = scene.brief.exposure === 2 ? scene : direct({ ...brief, exposure: 2 });
           if (biped) {
+            checkContact(scene, report);
+            checkContact(held, held === scene ? report : audit(held));
             const duration = (scene.arrival - 8) / (steps + 1);
             for (let i = 1; i <= steps; i++) {
               const pose = scene.poses[8 + duration * i];
@@ -27,7 +46,6 @@ for (const { id: school, fox } of schools)
           if (steps === 3) {
             for (const f of scene.marks)
               assert.doesNotMatch(drawAt(scene, f, { debug: true }), /NaN|Infinity|undefined/);
-            const held = direct({ ...brief, exposure: 2 });
             assert.deepEqual(held.poseAt(23), scene.poses[22]);
             assert.deepEqual(held.poseAt(8), scene.poses[8]);
           }
@@ -35,6 +53,41 @@ for (const { id: school, fox } of schools)
           samples += report.samples;
         }
   }
+// The diagram and the automated checks must represent the same visible pose.
+const grid = direct({ school: 'grid', cue: 'catch' });
+assert.equal(grid.plannedContact, 77);
+assert.equal(grid.contact, 78);
+assert.throws(() => audit({ ...grid, contact: grid.plannedContact }));
+assert.throws(() => audit({ ...grid, contact: grid.contact + 2 }));
+const fox = { school: 'needle', role: 'fox', cue: 'catch' };
+const light = direct(fox),
+  heavy = direct({ ...fox, weight: 'heavy' });
+checkContact(heavy, audit(heavy));
+const t = heavy.contact;
+const drop = (f) => heavy.poseAt(f).prop[1] - heavy.poseAt(f - 1).prop[1];
+assert(drop(t) > drop(t - 1) && drop(t - 1) > drop(t - 2));
+assert.deepEqual(heavy.poseAt(t).root, light.poseAt(t).root);
+assert(heavy.poseAt(t + 5).root[1] > light.poseAt(t + 5).root[1] + 10);
+assert.equal(heavy.marks.length, light.marks.length);
+const partner = direct({
+  ...fox,
+  gaze: [
+    [-7, 'prop'],
+    [13, [80, 40]],
+    [23, 'ahead'],
+  ],
+  gazeDelay: 2,
+});
+assert.equal(
+  partner.poseAt(t + 2).gazeX,
+  partner.poseAt(t + 1).gazeX,
+  'delayed turn starts at previous value',
+);
+assert(partner.poseAt(t + 4).gazeX < -4);
+assert.equal(partner.poseAt(t + 14).gaze, 0);
+assert.equal(partner.poseAt(t + 4).headAngle, light.poseAt(t + 4).headAngle);
+assert.deepEqual(partner.poseAt(t + 4).chain, light.poseAt(t + 4).chain);
+assert(light.poseAt(t).gaze < light.poseAt(t - 7).gaze);
 const layers = template('needle').reverse(),
   arm = layers.find((x) => x.name === 'upperArm.L');
 arm.name = 'left upper arm';
@@ -53,6 +106,17 @@ for (const opts of [
   { layers: layers.slice(1) },
   { layers: [...layers, arm] },
   { gait: 'fly' },
+  { gaze: [[0, 'prop']] },
+  { gaze: [[0, [10, NaN]]] },
+  {
+    gaze: [
+      [4, 'ahead'],
+      [2, 'ahead'],
+    ],
+  },
+  { gazeDelay: -1 },
+  { weight: 'heavy' },
+  { cue: 'catch', weight: 'lead' },
   { school: 'reed', gait: 'walk' },
   {
     tracks: {

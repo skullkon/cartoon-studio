@@ -50,15 +50,16 @@ const ear = (x, y, r) =>
     e(4, -66, 32, 84, K) + e(0, -66, 32, 84, W) + e(0, -68, 19, 64, A) + seam('M0 -130 Q31 -92 11 -19'),
     r,
   );
+const apron =
+  p('M-47 -40 Q-107 83 -54 84 H64 Q104 74 53 -39Z', R) +
+  seam('M-66 63 H65') +
+  b(-30, 11, 64, 43, Y, 9) +
+  seam('M-25 16 v27 h51 V16', R);
+export const costume = { body: apron, pin: [0, 40], cut: [71, 79], arm: W, leg: W, shoe: W };
 export function actor(m, role) {
   const fur = '#f18337';
   const fox = role === 'fox';
   const head = rigHead(m, role);
-  const apron =
-    p('M-47 -40 Q-107 83 -54 84 H64 Q104 74 53 -39Z', R) +
-    seam('M-66 63 H65') +
-    b(-30, 11, 64, 43, Y, 9) +
-    seam('M-25 16 v27 h51 V16', R);
   const tail = at(
     143,
     352,
@@ -92,7 +93,7 @@ export const sign = () =>
     12,
   );
 
-export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, a = 0 } = {}) {
+export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, gazeX = 0, a = 0 } = {}) {
   const fox = role === 'fox';
   const fur = '#f18337';
   const ears = rep(2, (i) =>
@@ -113,8 +114,8 @@ export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, a = 0 } 
     rep(6, (i) => l('M-9 ' + (-69 + i * 9) + 'l14 -4', A, 2)) +
     rep(2, (i) =>
       at(
-        i ? 58 : -31,
-        -8,
+        (i ? 58 : -31) + gazeX * 1.6,
+        -8 + gaze,
         blink
           ? l('M-10 0 h20', K, 5)
           : m === 2

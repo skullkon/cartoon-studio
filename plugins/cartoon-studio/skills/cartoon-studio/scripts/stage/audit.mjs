@@ -35,10 +35,22 @@ export function audit(scene) {
           Math.abs(dist(points[k], points[k + 1]) - leg[k]),
         );
     });
-    if (brief.cue === 'catch' && z.t >= scene.contact) gripError = Math.max(gripError, dist(z.prop, z.grip));
+    if (brief.cue === 'catch' && z.t >= scene.contact) {
+      const shown = scene.poseAt(z.t);
+      gripError = Math.max(gripError, dist(shown.prop, shown.grip));
+    }
+    if (!Number.isFinite(z.gaze) || !Number.isFinite(z.gazeX ?? 0))
+      throw Error('Проверь направление взгляда');
   }
   const metrics = { drift, miss, penetration, contactError, lengthError };
-  if (brief.cue === 'catch') metrics.gripError = gripError;
+  if (brief.cue === 'catch') {
+    metrics.gripError = gripError;
+    result.plannedContact = scene.plannedContact;
+    result.contact = scene.contact;
+    const prior = scene.poseAt(scene.contact - 1);
+    if (scene.poseAt(scene.contact).t !== scene.contact || dist(prior.prop, prior.grip) <= 0.001)
+      throw Error('Неверная метка захвата');
+  }
   for (const [key, value] of Object.entries(metrics)) {
     if (!Number.isFinite(value) || value > 0.001)
       throw Error(

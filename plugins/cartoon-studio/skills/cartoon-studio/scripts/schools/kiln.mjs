@@ -38,6 +38,35 @@ export function world() {
     '',
   ];
 }
+const dress =
+  p('M102 354 L184 194 171 163 261 172 283 203 249 247 289 353Z', K) +
+  l(
+    rep(8, (i) => 'M' + (192 + i * 7) + ' 252 L' + (135 + 19 * i) + ' 343'),
+    A,
+    4,
+  ) +
+  l('M187 235 h69 M178 246 h72 M137 328 h136', W, 4);
+const badge = e(0, 0, 25, 25, K, W, 3) + ray(0, 0, 19, W, 8, 0.35);
+// The overlapping beads share one closed path and the same direction of winding.
+const braid = p(
+  rep(9, (i) => {
+    const r = 16 - i * 0.8,
+      arc = 'a' + r + ' 13 0 1 0 ';
+    return 'M' + (-6 * i - r) + ' ' + i * 18 + arc + 2 * r + ' 0' + arc + -2 * r + ' 0Z';
+  }),
+  K,
+  A,
+  1.3,
+);
+export const costume = {
+  body: dress + at(180, 198, badge),
+  pin: [211, 260],
+  cut: [44, 103],
+  braid,
+  arm: K,
+  shoe: K,
+  glove: K,
+};
 export function actor(m) {
   const head = rigHead(m, 'native');
   const arms = rep(2, (i) =>
@@ -50,15 +79,7 @@ export function actor(m) {
       i ? 0.72 : 0.9,
     ),
   );
-  return (
-    p('M102 354 L184 194 171 163 261 172 283 203 249 247 289 353Z', K) +
-    rep(8, (i) => l('M' + (192 + i * 7) + ' 252 L' + (135 + 19 * i) + ' 343', A, 4)) +
-    l('M187 235 h69 M178 246 h72 M137 328 h136', W, 4) +
-    at(213, 107, head, pick(m, 2, -10, 8, 5)) +
-    rep(9, (i) => e(143 - i * 6, 110 + i * 18, 16 - i * 0.8, 13, K, A, 1.3)) +
-    arms +
-    at(195, 184, e(0, 0, 25, 25, K, W, 3) + ray(0, 0, 19, W, 8, 0.35))
-  );
+  return dress + at(213, 107, head, pick(m, 2, -10, 8, 5)) + at(143, 110, braid) + arms + at(195, 184, badge);
 }
 export const sign = () =>
   at(
@@ -67,7 +88,7 @@ export const sign = () =>
     e(0, 0, 54, 54, K) + e(0, 0, 48, 48, 'none', W, 2) + ray(0, 0, 45, W, 8, 0.41) + e(0, 0, 10, 10, A),
   );
 
-export function rigHead(m, role, { blink = false } = {}) {
+export function rigHead(m, role, { blink = false, gaze = 0, gazeX = 0 } = {}) {
   const head =
     p('M-47 -40 Q6 -84 40 -32 L42 -9 76 8 44 8 44 15 56 19 43 23 49 34 8 32 -9 67 -64 56 -33 17Z', K) +
     e(-51, -20, 46, 44, K) +
@@ -80,7 +101,7 @@ export function rigHead(m, role, { blink = false } = {}) {
         ? l('M-12 0h26', W, 2)
         : m === 2
           ? l('M-12 0 q11 -13 21 0', W, 3)
-          : p('M-18 0 Q-1 -12 16 0 Q0 12 -18 0', W) + e(3, 0, 4, 5, K),
+          : p('M-18 0 Q-1 -12 16 0 Q0 12 -18 0', W) + e(2 + gazeX * 1.65, gaze * 0.38, 4, 5, K),
       m === 3 ? 18 : 0,
       1,
       m === 1 ? 1.6 : 1,

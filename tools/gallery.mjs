@@ -4,6 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { review } from '../plugins/cartoon-studio/skills/cartoon-studio/scripts/motion/audit.mjs';
 import { player } from '../plugins/cartoon-studio/skills/cartoon-studio/scripts/motion/output.mjs';
 const gallery = {
+  box: [
+    'Light as a Feather',
+    ['Delivery', 'Lift', 'Contact', 'Slip', 'Weight', 'Handoff', 'Pause', 'Bow', 'All good'],
+    ['Careful', 'Light as a Feather'],
+  ],
   express: ['The Last Express', ['Platform', 'Dodge', 'Turn', 'Glance', 'Impact', 'Ticket'], ['Platform']],
   parcel: [
     'Harbor Mail',
@@ -29,14 +34,13 @@ for (const [id, [title, beats, takes]] of Object.entries(gallery)) {
   const english = html
     .replace('lang="ru"', 'lang="en"')
     .replace('<title>' + scene.title + '</title>', '<title>' + title + '</title>')
-    .replace('import {scene as s}', 'import {scene as source}')
     .replace(
-      'const [win,a,b]',
-      'const s={...source,title:' +
+      /import \{scene as s\} from ([^;]+);/,
+      'import {scene as source} from $1;\nconst s={...source,title:' +
         JSON.stringify(title) +
         ',beats:source.beats.map(([f],i)=>[f,' +
         JSON.stringify(beats) +
-        '[i]])};\nconst [win,a,b]',
+        '[i]])};',
     )
     .replace('s.takes[i].name', JSON.stringify(takes) + '[i]')
     .replaceAll('Пуск', 'Play')
@@ -49,6 +53,8 @@ for (const [id, [title, beats, takes]] of Object.entries(gallery)) {
     .replaceAll('Вперёд', 'Next')
     .replaceAll('Назад', 'Previous')
     .replaceAll("' с'", "' s'");
+  if (!english.includes('const s={...source,') || english.includes('s.takes[i].name'))
+    throw Error('Player translation failed for ' + id);
   for (const [prefix, page] of [
     ['', html],
     ['en/', english],

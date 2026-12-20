@@ -1,6 +1,6 @@
 import { add, rotate } from './src/solve.mjs';
 import { still } from './src/movie.mjs';
-import { sample, fps, total, keys, poseCount } from './src/motion.mjs';
+import { sample, fps, total, keys, poseCount, camera } from './src/motion.mjs';
 import { foley } from './src/sound.mjs';
 const contacts = [
   ['irisR', 0, 38],
@@ -61,6 +61,11 @@ export const scene = {
         points.jaw = add(hat.face, rotate([27, 18], hat.face[2]));
       }
     }
-    return { svg: still(f, poses, points), points };
+    function project(p) {
+      if (!poses) return p;
+      const [x, y, z, angle] = camera(f);
+      return add([800, 450], rotate([(p[0] - x) * z, (p[1] - y) * z], angle));
+    }
+    return { svg: still(f, poses, points), points, project };
   },
 };

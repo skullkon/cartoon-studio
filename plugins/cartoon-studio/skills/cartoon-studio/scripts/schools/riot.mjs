@@ -26,12 +26,15 @@ export function world() {
     ),
   ];
 }
+const bib =
+  p('M-71 514 L36 339 195 267 298 272 413 356 492 498Z', T, K, 8) +
+  p('M51 441 L105 333 236 300 119 365 86 455Z', K) +
+  p('M141 302 L69 276 138 392 246 456 364 306 303 284Z', R, K, 8);
+export const costume = { body: bib, pin: [220, 458], cut: [187, 199], arm: T, shoe: R, glove: A };
 export function actor(m) {
   const head = rigHead(m, 'native');
   return (
-    p('M-71 514 L36 339 195 267 298 272 413 356 492 498Z', T, K, 8) +
-    p('M51 441 L105 333 236 300 119 365 86 455Z', K) +
-    p('M141 302 L69 276 138 392 246 456 364 306 303 284Z', R, K, 8) +
+    bib +
     at(209, 199, head, pick(m, -11, -18, 7, 2), 0.94) +
     at(
       402,
@@ -57,7 +60,7 @@ export const sign = () =>
     13,
   );
 
-export function rigHead(m, role, { blink = false } = {}) {
+export function rigHead(m, role, { blink = false, gaze = 0, gazeX = 0 } = {}) {
   const eye = (side) =>
     at(
       side * 61,
@@ -66,10 +69,14 @@ export function rigHead(m, role, { blink = false } = {}) {
         ? l('M-30 0h60', K, 7)
         : pick(
             m,
-            p('M-41 -11 Q-1 -37 36 -20 Q29 31 -21 19Z', W, K, 5) + e(6, -5, 15, 20, K) + e(10, -11, 5, 6, W),
-            e(0, 0, 45, 46, W, K, 5) + e(10 * side, -5, 11, 15, K) + e(10 * side + 2, -9, 4, 5, W),
+            p('M-41 -11 Q-1 -37 36 -20 Q29 31 -21 19Z', W, K, 5) +
+              e(6 + gazeX * 2, -5 + gaze * 0.6, 15, 20, K) +
+              e(10 + gazeX * 2, -11 + gaze * 0.6, 5, 6, W),
+            e(0, 0, 45, 46, W, K, 5) +
+              e(10 * side + gazeX * 2, -5 + gaze * 2, 11, 15, K) +
+              e(10 * side + 2 + gazeX * 2, -9 + gaze * 2, 4, 5, W),
             l('M-36 11 Q-8 -31 32 -10', K, 13) + l('M-23 23 L-5 18', D, 4),
-            p('M-37 -21 L37 -3 13 13 -25 6Z', W, K, 5) + e(6, -1, 8, 7, K),
+            p('M-37 -21 L37 -3 13 13 -25 6Z', W, K, 5) + e(6 + gazeX * 2, -1, 8, 7, K),
           )) +
         p('M-37 -19 L-56 -34 -43 -6Z', K) +
         at(0, m === 1 ? -62 : -41, p('M-37 -7 L12 -8 39 5 -34 0Z', K), side * pick(m, -11, -20, 7, -24)),

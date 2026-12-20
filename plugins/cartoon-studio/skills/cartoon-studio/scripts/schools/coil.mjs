@@ -39,6 +39,13 @@ const palm = at(
     ) +
     l('M-12 -24 l2 -12 M0 -22 v-17 M10 -25 l4 -11', K, 3),
 );
+const suit =
+  e(218, 257, 60, 54, K) +
+  p('M158 264 Q226 281 278 261 L279 292 Q215 331 159 293Z', R, K, 4) +
+  e(224, 287, 6, 9, W) +
+  e(250, 283, 6, 9, W);
+const bow = p('M0 0 L-48 -15 -39 21 3 8 42 22 48 -13Z', R, K, 3) + e(0, 3, 12, 11, R, K, 3);
+export const costume = { body: suit, pin: [218, 286], cut: [49, 85], bow, arm: K, shoe: W };
 export function actor(m) {
   const a = pick(m, -3, -11, 6, 4),
     y = pick(m, 190, 166, 193, 213);
@@ -53,15 +60,12 @@ export function actor(m) {
         i ? -19 : 1,
       ),
     ) +
-    e(218, 257, 60, 54, K) +
-    p('M158 264 Q226 281 278 261 L279 292 Q215 331 159 293Z', R, K, 4) +
-    e(224, 287, 6, 9, W) +
-    e(250, 283, 6, 9, W) +
+    suit +
     l('M179 243 Q120 204 84 273 M257 252 Q348 312 386 223', K, 17) +
     at(83, 274, palm, -139, 0.64) +
     at(385, 221, palm, 22 + a, 0.82) +
     head +
-    at(210, y + 57, p('M0 0 L-48 -15 -39 21 3 8 42 22 48 -13Z', R, K, 3) + e(0, 3, 12, 11, R, K, 3), a)
+    at(210, y + 57, bow, a)
   );
 }
 export const sign = () =>
@@ -75,12 +79,12 @@ export const sign = () =>
     8,
   );
 
-export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, a = 0 } = {}) {
+export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, gazeX = 0, a = 0 } = {}) {
   const fox = role === 'fox';
   const eye = (x) =>
     at(
-      x,
-      -14,
+      x + gazeX,
+      -14 + gaze,
       blink
         ? l('M-11 0 h22', K, 5)
         : m === 2

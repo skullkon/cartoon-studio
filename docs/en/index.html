@@ -48,7 +48,7 @@
       "url": "https://skullkon.github.io/cartoon-studio/",
       "description": "Cartoon Studio by skullkon is an open-source skill for OpenAI Codex. Watch code-drawn 2D animation, compare takes and create a cartoon series with a recurring cast.",
       "codeRepository": "https://github.com/skullkon/cartoon-studio",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "programmingLanguage": [
         "TypeScript",
         "JavaScript"
@@ -90,7 +90,7 @@
 <main>
 <div class="intro">
 <div>
-<div class="tag">OpenAI Codex &nbsp; / &nbsp; SVG &nbsp; / &nbsp; v1.1.0</div>
+<div class="tag">OpenAI Codex &nbsp; / &nbsp; SVG &nbsp; / &nbsp; v1.2.0</div>
 <h1>How to make a cartoon series in Codex</h1>
 <p><strong>Cartoon Studio</strong> draws and animates characters in code. Describe an action, compare takes in your browser and bring your cast back for the next episode.</p>
 <div class="links"><a class="primary" href="#install">Install the skill</a><a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Download ZIP</a></div>
@@ -99,6 +99,13 @@
 <a href="motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../motion/express-still.webp"><img src="../motion/express.webp" width="800" height="450" alt="Three fighters on a platform. Play The Last Express"></picture></a>
 <figcaption><a href="motion/express.html">Play The Last Express</a> <span>9.25 s · 24 fps · ¼×</span></figcaption></figure>
 </div>
+<section id="box">
+<div class="tag">New in 1.2</div>
+<h2>Who hides their surprise first?</h2>
+<figure><a href="motion/box.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../motion/box-still.webp"><img src="../motion/box.webp" width="720" height="405" alt="A rabbit hands a heavy chest to its keeper. They barely catch it in time."></picture></a>
+<figcaption><a href="motion/box.html">Light as a Feather</a> · 6 seconds · 24 fps</figcaption></figure>
+<p>Choose Slip and switch from Light as a Feather to Careful. Both takes use 17 key poses. Watch how far the chest drops and when the two characters dare to look at each other.</p>
+</section>
 <section id="motion">
 <h2>How to make motion feel heavy</h2>
 <p>Choose Turn in the fight scene and press the left arrow. The boot makes contact on frame 65. One frame later the head snaps back. In the two studies below, switch takes on the same frame to see what changed.</p>
@@ -108,13 +115,13 @@
 <figure><a href="motion/ball.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../motion/ball-still.webp"><img src="../motion/ball.webp" width="800" height="450" alt="A bouncing ball"></picture></a>
 <figcaption><a href="motion/ball.html">Heavy Ball</a><br>Watch the speed just before impact.</figcaption></figure>
 </div>
-<p><a href="https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/examples/motion">Source for all three scenes</a> · <a href="#demo">Remotion demo with sound</a></p>
+<p><a href="https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio/examples/motion">Source for all four scenes</a> · <a href="#demo">Remotion demo with sound</a></p>
 </section>
 <section id="install">
 <h2>How to install Cartoon Studio</h2>
 <p>Open an empty project folder in Codex on your computer. Paste this into the chat.</p>
 <pre><code>$skill-installer Install Cartoon Studio from
-https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
+https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio</code></pre>
 <p>Start a new chat in the same folder. Restart Codex if the skill does not appear. <a href="https://github.com/skullkon/cartoon-studio/blob/main/README.en.md">ZIP and Codex CLI instructions</a></p>
 </section>
 <section id="pilot">
@@ -132,7 +139,7 @@ https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/sk
 </figure>
 <h2>Inside the seven-second demo</h2>
 <p>A cat asks a cloud to water a flower. “Water the flower!” “Right away!” An umbrella opens over the flower. The rain soaks the cat.</p>
-<p>The characters communicate through musical chirps. The umbrella clicks at frame 103 and rain starts at 110. Change the timing in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> and match the action in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
+<p>The characters communicate through musical chirps. The umbrella clicks at frame 103 and rain starts at 110. Change the timing in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/story.json">story.json</a> and match the action in <a href="https://github.com/skullkon/cartoon-studio/blob/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio/assets/demo/src/Scene.tsx">Scene.tsx</a>.</p>
 <p>To render without Codex, extract the ZIP and run these commands from its root folder.</p>
 <pre><code>node plugins/cartoon-studio/skills/cartoon-studio/scripts/studio.mjs demo demo-project
 cd demo-project

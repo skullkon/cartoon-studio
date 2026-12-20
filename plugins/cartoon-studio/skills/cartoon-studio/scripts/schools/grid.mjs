@@ -51,6 +51,13 @@ export function world() {
     ),
   ];
 }
+const chassis =
+  b(33, 44, 32, 17, K) +
+  b(35, 46, 28, 13, R) +
+  b(37, 47, 24, 3, Y) +
+  b(43, 52, 13, 5, K) +
+  rep(3, (i) => b(44 + i * 4, 53, 3, 3, i === 2 ? Y : C));
+export const costume = { body: chassis, pin: [49, 61], cut: [13, 17], arm: Y, leg: T, shoe: R, glove: Y };
 export function actor(m, role) {
   const fox = role === 'fox';
   const copper = '#ff763a';
@@ -82,11 +89,7 @@ export function actor(m, role) {
       b(30, 53, 4, 9, Y) +
       b(28, 60, 8, 5, R) +
       b(43, 37 + d, 10, 14 - d, T) +
-      b(33, 44, 32, 17, K) +
-      b(35, 46, 28, 13, R) +
-      b(37, 47, 24, 3, Y) +
-      b(43, 52, 13, 5, K) +
-      rep(3, (i) => b(44 + i * 4, 53, 3, 3, i === 2 ? Y : C)) +
+      chassis +
       at(46, 15 + d, head) +
       (fox
         ? at(
@@ -137,7 +140,7 @@ export const sign = () =>
     ),
   );
 
-export function rigHead(m, role, { blink = false } = {}) {
+export function rigHead(m, role, { blink = false, gaze = 0, gazeX = 0 } = {}) {
   const fox = role === 'fox';
   const eye = blink
     ? b(0, 2, 5, 1, C)
@@ -168,8 +171,8 @@ export function rigHead(m, role, { blink = false } = {}) {
     b(-18, 15, 37, 8, W) +
     b(-14, 21, 28, 5, W) +
     b(0, 14, 5, 3, K) +
-    at(-9, 8, eye.replaceAll(C, K)) +
-    at(8, 8, eye.replaceAll(C, K)) +
+    at(-9 + Math.round(gazeX / 3), 8 + Math.round(gaze / 4), eye.replaceAll(C, K)) +
+    at(8 + Math.round(gazeX / 3), 8 + Math.round(gaze / 4), eye.replaceAll(C, K)) +
     at(0, 18, mouth.replaceAll(C, K)) +
     b(-14, 25, 30, 3, R);
   const head = fox
@@ -183,8 +186,8 @@ export function rigHead(m, role, { blink = false } = {}) {
       b(-18, 22, 32, 2, R) +
       b(-21, 7, 5, 11, R) +
       b(-20, 8, 2, 8, W) +
-      at(-9, 8, eye) +
-      at(8, 8, eye) +
+      at(-9 + Math.round(gazeX / 3), 8 + Math.round(gaze / 4), eye) +
+      at(8 + Math.round(gazeX / 3), 8 + Math.round(gaze / 4), eye) +
       at(0, 16, mouth) +
       b(-11, -6, 2, 7, Y) +
       b(-13, -10, 6, 6, R) +

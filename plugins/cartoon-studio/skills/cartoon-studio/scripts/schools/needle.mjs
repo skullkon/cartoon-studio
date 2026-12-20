@@ -30,6 +30,11 @@ export function world() {
     ),
   ];
 }
+const tailcoat = p('M-98 17 L3 -104 55 -88 34 8 10 -2 -62 35 -37 10Z', K) + p('M-3 -91 L41 -86 32 -27Z', C);
+const scarf =
+  p('M35 0 L-37 -9 -109 2 -191 -33 -143 6 -177 18 -119 23 -24 7 37 15Z', R) +
+  l('M-124 0 l-7 18 M-113 3 l-5 17', C, 4);
+export const costume = { body: tailcoat, pin: [4, -4], cut: [37, 93], scarf, arm: K, shoe: K, glove: S };
 export function actor(m, role) {
   const fox = role === 'fox';
   const a = pick(m, 3, -12, 11, -4),
@@ -53,27 +58,17 @@ export function actor(m, role) {
     at(
       233,
       284,
-      p('M-98 17 L3 -104 55 -88 34 8 10 -2 -62 35 -37 10Z', K) +
-        p('M-3 -91 L41 -86 32 -27Z', C) +
-        l('M-18 -79 L-43 -16 -114 -51', K, 13) +
-        e(-115, -54, 8, 11, S) +
-        at(33, -135, head, h),
+      tailcoat + l('M-18 -79 L-43 -16 -114 -51', K, 13) + e(-115, -54, 8, 11, S) + at(33, -135, head, h),
       a * 0.42,
     ) +
     arm +
     (fox ? at(217, 264, b(-25, -15, 50, 33, C, 0, K, 3) + l('M-25 -14 L0 2 24 -14', K, 3), -13) : '') +
-    at(
-      244,
-      191,
-      p('M35 0 L-37 -9 -109 2 -191 -33 -143 6 -177 18 -119 23 -24 7 37 15Z', R) +
-        l('M-124 0 l-7 18 M-113 3 l-5 17', C, 4),
-      a * 0.4,
-    )
+    at(244, 191, scarf, a * 0.4)
   );
 }
 export const sign = () => ray(491, 137, 52, R, 4, 0.19) + ray(491, 137, 21, C) + ray(541, 96, 10, K);
 
-export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, a = 0 } = {}) {
+export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, gazeX = 0, a = 0 } = {}) {
   const fox = role === 'fox';
   const head =
     (fox
@@ -86,7 +81,8 @@ export function rigHead(m, role, { blink = false, mouth = '', gaze = 0, a = 0 } 
         e(-12, 10, 9, 12, R)) +
     (blink
       ? l('M15 -12 h17', K, 4)
-      : e(23, -12, 9, m === 3 ? 4 : 13, C) + e(27, -13 + gaze, m === 1 ? 2 : 4, 4, K)) +
+      : e(23, -12, 9, m === 3 ? 4 : 13, C) +
+        e(27 + gazeX, m === 3 ? -12 : -13 + gaze, m === 1 ? 2 : 4, m === 3 ? 3 : 4, K)) +
     l(pick(m, 'M10 -32 l25 1', 'M11 -41 l23 -8', 'M11 -32 q20 -8 25 0', 'M8 -29 l28 13'), K, 5) +
     (mouth ||
       pick(

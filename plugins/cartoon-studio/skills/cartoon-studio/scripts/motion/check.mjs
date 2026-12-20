@@ -4,6 +4,16 @@ import { sheet } from './output.mjs';
 import { scene as parcel } from '../../examples/motion/parcel/scene.mjs';
 import { scene as express } from '../../examples/motion/express/scene.mjs';
 import { scene as ball } from '../../examples/motion/ball/scene.mjs';
+import { scene as box } from '../../examples/motion/box/scene.mjs';
+const exchange = review(box, 0, box.frames - 1, undefined, { all: true });
+assert.equal(exchange.winner, 1);
+assert.ok(exchange.runs.every((r) => r.ok));
+assert.equal(exchange.runs.length, 2);
+for (const run of exchange.runs) {
+  assert.ok(run.poses <= 17 && run.peakElements <= 418 && run.elements <= 60192);
+}
+const boxAt = (f) => box.sample(f, box.takes[exchange.winner]).points;
+assert.ok(boxAt(50).box[1] > boxAt(54).box[1] && boxAt(50).keeper[1] < boxAt(54).keeper[1]);
 assert.equal(review(ball).winner, 1);
 const first = review(parcel);
 assert.equal(first.winner, 1);
@@ -58,7 +68,7 @@ assert.equal(test.runs[0].poses, 58);
 assert.ok(review(express, 120, 132).ok);
 assert.equal(review({ ...parcel, takes: [parcel.takes[0]] }).winner, null);
 console.log(
-  'Motion checks passed. Ball, Parcel and Express, ' +
-    (ball.frames + parcel.frames + express.frames) +
+  'Motion checks passed. Box, Ball, Parcel and Express, ' +
+    (box.frames + ball.frames + parcel.frames + express.frames) +
     ' frames.',
 );

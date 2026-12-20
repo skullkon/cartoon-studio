@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://skullkon.github.io/cartoon-studio/motion/express.html"><strong>Смотреть драку со звуком</strong></a> ·
+  <a href="https://skullkon.github.io/cartoon-studio/motion/box.html">Ничуть не тяжело · 1.2</a> ·
   <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Скачать ZIP</a> ·
   <a href="https://skullkon.github.io/cartoon-studio/#install">Установка</a> ·
   <a href="README.en.md">English</a> ·
@@ -16,6 +17,16 @@
 
 В «Последнем экспрессе» три героя делят один перрон. Откройте плеер, включите звук и выберите **«Разворот»**. Стрелками сравните кадры 65 и 66. Подошва ещё на месте, а голова уже отлетает назад.
 
+## Кто первым скрыл испуг?
+
+<a href="https://skullkon.github.io/cartoon-studio/motion/box.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/box-still.webp"><img src="docs/motion/box.webp" width="100%" alt="Заяц передаёт хранительнице тяжёлый ларец. Оба едва успевают его подхватить."></picture></a>
+
+**[Ничуть не тяжело](https://skullkon.github.io/cartoon-studio/motion/box.html)** · 6 секунд · 24 fps · [Исходники](plugins/cartoon-studio/skills/cartoon-studio/examples/motion/box)
+
+Выберите «Срыв» и переключите дубль с «Ничуть не тяжело» на «Осторожно». В обоих по 17 ключевых поз. Сравните, насколько низко опускается ларец и когда герои решаются взглянуть друг на друга.
+
+В версии 1.2 можно задать цель взгляда, сравнить удачные дубли и увидеть ошибки захвата на рисунке. При сборке рига девять школ сохраняют детали костюма из эскиза.
+
 ## Как показать вес в движении
 
 <table>
@@ -29,7 +40,7 @@
 </tr>
 </table>
 
-Все три сцены нарисованы и анимированы кодом. Их можно открыть без установки и ключей API. Для своей сцены попробуйте такой запрос.
+Все четыре сцены нарисованы и анимированы кодом. Их можно открыть без установки и ключей API. Для своей сцены попробуйте такой запрос.
 
 > $cartoon-studio Кот крадёт со стола тяжёлую кружку и едва не роняет её. Сыграй это без слов. Сделай кодом, проверь опору и хват. Покажи в HTML, как изменилось движение после правки.
 
@@ -41,7 +52,7 @@
 
 ```text
 $skill-installer Установи Мультстудию из этой папки GitHub:
-https://github.com/skullkon/cartoon-studio/tree/v1.1.0/plugins/cartoon-studio/skills/cartoon-studio
+https://github.com/skullkon/cartoon-studio/tree/v1.2.0/plugins/cartoon-studio/skills/cartoon-studio
 ```
 
 Откройте в Codex пустую папку для сериала и начните новый чат. Если навык не появился, перезапустите Codex.
@@ -65,6 +76,17 @@ codex plugin add cartoon-studio@cartoon-workshop
 Выберите Мультстудию в списке плагинов. Для удаления плагина используйте `codex plugin remove cartoon-studio@cartoon-workshop`. При установке навыка отдельно удалите только его папку. Все свои сериалы храните за пределами установки.
 
 </details>
+
+## Как сравнить два дубля
+
+В распакованной папке откройте `Motion/box/play.html`. Для работы с исходниками выполните в корне проекта с Node.js 20 или новее
+
+```sh
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs init box handoff
+node plugins/cartoon-studio/skills/cartoon-studio/scripts/motion.mjs review handoff comparison --all-takes --beats --focus=50 --marks --play
+```
+
+В папке comparison откройте beats.svg для сравнения поз и play.html для просмотра. Для собственной сцены начните с `init blank`.
 
 ## Как запустить драку без Codex
 

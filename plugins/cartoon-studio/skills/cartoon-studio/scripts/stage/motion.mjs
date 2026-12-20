@@ -84,6 +84,9 @@ export function direct(input) {
     'prompt',
     'intent',
     'tracks',
+    'gaze',
+    'gazeDelay',
+    'weight',
   ];
   for (const key of Object.keys(input)) if (!fields.includes(key)) throw Error('Неизвестный параметр ' + key);
   const brief = {
@@ -127,25 +130,58 @@ export function direct(input) {
   const hold = brief.hold ?? 0;
   if (!Number.isInteger(hold) || hold < 0 || hold > 48 || (hold && brief.cue !== 'catch'))
     throw Error('Пауза 0…48 перед захватом');
+  const catching = brief.cue === 'catch';
+  const heavy = brief.weight === 'heavy';
+  if (brief.weight !== undefined && (!catching || !['light', 'heavy'].includes(brief.weight)))
+    throw Error('weight: light или heavy только при catch');
   const last = arrival + 30 + hold,
     focus = arrival - 7,
-    contact = arrival + 13 + hold;
+    contact = arrival + 13 + hold,
+    visibleContact = Math.ceil(contact / exposure) * exposure;
+  const gaze = brief.gaze ?? (catching ? [[focus - arrival, 'prop']] : []);
+  const delay = brief.gazeDelay ?? 0;
+  if (
+    !Array.isArray(gaze) ||
+    (!biped && gaze.length) ||
+    !Number.isInteger(delay) ||
+    delay < 0 ||
+    delay > last
+  )
+    throw Error('Проверь gaze и gazeDelay');
+  let previous = -arrival - 1;
+  for (const key of gaze) {
+    if (!Array.isArray(key) || key.length !== 2) throw Error('Ожидается пара в gaze');
+    const [frame, target] = key;
+    if (
+      !Number.isInteger(frame) ||
+      frame <= previous ||
+      frame > last - arrival ||
+      !(
+        target === 'ahead' ||
+        (target === 'prop' && catching) ||
+        (Array.isArray(target) && target.length === 2 && target.every(Number.isFinite))
+      )
+    )
+      throw Error('Проверь время и цель в gaze');
+    previous = frame;
+  }
   const channels = score(brief.tracks ?? {}, arrival, last, biped);
   const distance = biped ? Math.min(rig.size * stride, 177 / steps) : 0;
-  const marks =
+  const marks = (
     brief.cue === 'catch'
       ? [
           0,
           8 + Math.round(duration * 0.55),
           focus + 2,
           arrival + 3,
-          contact - 5,
-          contact,
-          contact + 3,
+          visibleContact - 5,
+          visibleContact,
+          visibleContact + 3,
           last - 6,
           last,
         ]
-      : [0, biped ? 8 + Math.round(0.55 * duration) : 14, focus + 2, arrival + 3, arrival + 10, last];
+      : [0, biped ? 8 + Math.round(0.55 * duration) : 14, focus + 2, arrival + 3, arrival + 10, last]
+  ).map((f) => f - (f % exposure));
   function raw(t) {
     const note = Object.fromEntries(channels.map(([k, read]) => [k, read(t - arrival)]));
     const phase = Math.min(steps + 1, Math.max(0, (t - 8) / duration));
@@ -223,7 +259,12 @@ export function direct(input) {
       const limit = target[1] - hip[1] - Math.sqrt(Math.max(0, reach ** 2 - dx ** 2));
       return { target, socket, footAngle, planted, limit, ground: ground(target[0]), slope };
     });
+    // The wrist accepts the load first, followed by knee flexion and a partial recovery.
+    const sink = heavy
+      ? 0.14 * (ramp(t, contact + 1, contact + 5) - 0.72 * ramp(t, contact + 5, contact + 14))
+      : 0;
     const compression =
+      sink +
       (note.crouch ?? 0) +
       0.046 +
       moving * (bend - 0.046 + elasticity * 0.039 * Math.cos(2 * Math.PI * phase)) +
@@ -278,9 +319,7 @@ export function direct(input) {
       };
     });
     const grip = add(chain[1].arm[2], [Math.max(0.7, style.t / 21) * 10, -style.t * 0.36 - 14]);
-    const catchPhase = ramp(t, contact - 9, contact);
-    const prop = mix([496, 119], grip, catchPhase);
-    prop[1] -= 42 * sin(catchPhase);
+    const catchPhase = heavy ? clamp((t - contact + 9) / 9) : ramp(t, contact - 9, contact);
     return {
       ...state,
       compression,
@@ -290,7 +329,6 @@ export function direct(input) {
       lean,
       headAngle,
       grip,
-      prop,
       catchPhase,
       ground: ground(x),
       drive: lean * 0.75 - 11 * bounce + 17 * react,
@@ -308,9 +346,60 @@ export function direct(input) {
     lag += v / 96;
     if (i % 4 === 0) poses.push({ ...pose, lag });
   }
+  if (biped) {
+    // A thrown weight flies to one fixed meeting point. A light star can home in on a moving hand.
+    const meeting = poses[contact].grip;
+    const origin = [496, heavy ? Math.min(119, meeting[1] - 40) : 119];
+    for (const z of poses) {
+      const u = z.catchPhase;
+      z.prop = mix(origin, heavy && z.t < contact ? meeting : z.grip, u);
+      z.prop[1] -= heavy ? 88 * u * (1 - u) : 42 * sin(u);
+    }
+    aim(poses, rig, gaze, arrival, delay);
+  }
   function poseAt(frame) {
     if (!Number.isInteger(frame) || frame < 0 || frame > last) throw Error('Кадр вне сцены');
     return poses[frame - (frame % exposure)];
   }
-  return { brief, rig, marks, last, focus, arrival, contact, poseAt, poses };
+  return {
+    brief,
+    rig,
+    marks,
+    last,
+    focus,
+    arrival,
+    contact: visibleContact,
+    plannedContact: contact,
+    poseAt,
+    poses,
+  };
+}
+
+// Sparse eye cues have their own timing. Compute once in head coordinates, before mirroring.
+function aim(poses, rig, keys, arrival, delay) {
+  if (!keys.length) return;
+  const { s, f } = rig.style;
+  const profile = rig.school === 'needle';
+  let i = -1;
+  for (const z of poses) {
+    const t = z.t - delay;
+    while (i + 1 < keys.length && keys[i + 1][0] <= t - arrival) i++;
+    if (i < 0) continue;
+    const [start, target] = keys[i];
+    const point = target === 'prop' ? poses[t].prop : target;
+    let x = 0,
+      y = 0;
+    if (point !== 'ahead') {
+      const [u, v] = rotate(sub(point, z.neck), -z.headAngle);
+      const dx = u - (profile ? 12 + 23 * s : 3),
+        dy = v + f + (profile ? 12 * s : 0);
+      const length = Math.max(1, Math.hypot(dx, dy));
+      x = 3.5 * (dx / length - (profile ? 1 : 0));
+      y = -(1 + Math.max(-5, Math.min(6.5, (15 * dy) / length))) / 3;
+    }
+    const turn = ramp(t - arrival, start, start + 2);
+    const prior = poses[z.t - 1];
+    z.gazeX = (prior?.gazeX ?? 0) * (1 - turn) + x * turn;
+    z.gaze = (prior?.gaze ?? 0) * (1 - turn) + y * turn;
+  }
 }
