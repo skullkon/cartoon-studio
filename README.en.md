@@ -1,6 +1,7 @@
 <h1 align="center">Cartoon Studio · 2D animation in Codex</h1>
 
 <p align="center">
+  <a href="https://skullkon.github.io/cartoon-studio/motion/first-snow.mp4"><strong>First Snow with sound</strong></a> ·
   <a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html"><strong>Play the fight with sound</strong></a> ·
   <a href="https://skullkon.github.io/cartoon-studio/en/motion/box.html">Light as a Feather · 1.2</a> ·
   <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Download ZIP</a> ·
@@ -9,23 +10,31 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-<a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/express-still.webp"><img src="docs/motion/express.webp" width="100%" alt="The Last Express. A woman in a red scarf ducks a punch and pivots between two opponents on a rain-soaked platform."></picture></a>
+<p align="center">
+  <a href="https://skullkon.github.io/cartoon-studio/motion/first-snow.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/first-snow-still.webp"><img src="docs/motion/first-snow.webp" width="512" alt="A woman hears a kitten in a snowy park and gently strokes its head."></picture></a>
+</p>
 
-<p align="center"><strong>The Last Express</strong> · 9.25 seconds · 24 fps · <a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html">Full scene and ¼× playback</a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/motion/express">Source</a></p>
+<p align="center"><strong>First Snow</strong> · 13.4 seconds · 1440 × 1440 · 30 fps<br>
+  <a href="https://skullkon.github.io/cartoon-studio/motion/first-snow.mp4"><strong>Watch the film with sound</strong></a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow">Code and pose sheet</a>
+</p>
 
 **Cartoon Studio** is an open-source skill for OpenAI Codex. Describe a scene in plain language. Codex draws the cast in SVG, choreographs the action and plays it in your browser. Keep the same characters, art direction and voices across episodes.
 
-In *The Last Express*, three characters share one station platform. Open the player, enable sound and choose **Turn**. Step between frames 65 and 66 with the arrow keys. The boot holds its position while the head snaps back.
-
 ## First Snow · from a painted pose to motion
 
-[![Six poses of a woman letting a kitten sniff her fingers before petting it](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow/sheet.jpg)](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow)
-
-One painted profile supplies the character. Code tilts her head, moves the curls and guides her fingers along the kitten’s crown. Canvas draws the kitten and park. Open the example’s `sheet.html` locally to draw six stills without installing packages.
+The opening shot uses a portrait. The rest of the scene uses one painted profile. Code tilts her head, moves the curls and guides her fingers along the kitten’s crown. Canvas draws the kitten and park. Open the example’s `sheet.html` locally to draw six stills without installing packages.
 
 [Generation template](plugins/cartoon-studio/skills/cartoon-studio/references/first-snow.md#prompt) · [Artwork, code and pose checks](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow) · [Download main branch source](https://github.com/skullkon/cartoon-studio/archive/refs/heads/main.zip)
 
 > $cartoon-studio Use the First Snow technique for a watchmaker opening his hand to release a butterfly. Create a static illustration from my reference, animate the gesture in code and show a pose sheet.
+
+## The Last Express
+
+<a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/express-still.webp"><img src="docs/motion/express.webp" width="100%" alt="The Last Express. A woman in a red scarf ducks a punch and pivots between two opponents on a rain-soaked platform."></picture></a>
+
+<p align="center"><strong>The Last Express</strong> · 9.25 seconds · 24 fps · <a href="https://skullkon.github.io/cartoon-studio/en/motion/express.html">Full scene and ¼× playback</a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/motion/express">Source</a></p>
+
+In *The Last Express*, three characters share one station platform. Open the player, enable sound and choose **Turn**. Step between frames 65 and 66 with the arrow keys. The boot holds its position while the head snaps back.
 
 ## Who hides their surprise first?
 

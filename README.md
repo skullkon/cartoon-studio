@@ -1,6 +1,7 @@
 <h1 align="center">Cartoon Studio · 2D-анимация в Codex</h1>
 
 <p align="center">
+  <a href="https://skullkon.github.io/cartoon-studio/motion/first-snow.mp4"><strong>Первый снег со звуком</strong></a> ·
   <a href="https://skullkon.github.io/cartoon-studio/motion/express.html"><strong>Смотреть драку со звуком</strong></a> ·
   <a href="https://skullkon.github.io/cartoon-studio/motion/box.html">Ничуть не тяжело · 1.2</a> ·
   <a href="https://github.com/skullkon/cartoon-studio/releases/latest/download/Cartoon-Studio.zip">Скачать ZIP</a> ·
@@ -9,23 +10,31 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-<a href="https://skullkon.github.io/cartoon-studio/motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/express-still.webp"><img src="docs/motion/express.webp" width="100%" alt="Последний экспресс. На мокром перроне героиня в красном шарфе уклоняется от удара и разворачивается между двумя противниками."></picture></a>
+<p align="center">
+  <a href="https://skullkon.github.io/cartoon-studio/motion/first-snow.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/first-snow-still.webp"><img src="docs/motion/first-snow.webp" width="512" alt="Девушка слышит мяуканье, замечает котёнка в заснеженном парке и гладит его."></picture></a>
+</p>
 
-<p align="center"><strong>Последний экспресс</strong> · 9,25 секунды · 24 fps · <a href="https://skullkon.github.io/cartoon-studio/motion/express.html">Полная сцена и замедление ¼×</a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/motion/express">Исходники</a></p>
+<p align="center"><strong>Первый снег</strong> · 13,4 секунды · 1440 × 1440 · 30 fps<br>
+  <a href="https://skullkon.github.io/cartoon-studio/motion/first-snow.mp4"><strong>Смотреть ролик со звуком</strong></a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow">Код и лист поз</a>
+</p>
 
 **Cartoon Studio** — открытый навык для OpenAI Codex. Опишите сцену обычными словами. Codex рисует персонажей в SVG, ставит действие и показывает результат в браузере. Для сериала можно сохранить героев, стиль и голоса между выпусками.
 
-В «Последнем экспрессе» три героя делят один перрон. Откройте плеер, включите звук и выберите **«Разворот»**. Стрелками сравните кадры 65 и 66. Подошва ещё на месте, а голова уже отлетает назад.
-
 ## Первый снег · от рисунка к движению
 
-[![Девушка даёт котёнку обнюхать пальцы и гладит его. Шесть поз.](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow/sheet.jpg)](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow)
-
-Для девушки понадобилась одна статичная иллюстрация в профиль. Код наклоняет голову, двигает пряди и ведёт кисть за макушкой котёнка. Котёнок и парк нарисованы на Canvas. Откройте `sheet.html` из папки примера локально, чтобы получить шесть рисунков без установки пакетов.
+В первом кадре оживает портрет. Для остальных планов с девушкой использован один рисунок в профиль. Код наклоняет голову, двигает пряди и ведёт кисть за макушкой котёнка. Котёнок и парк нарисованы на Canvas. Откройте `sheet.html` из папки примера локально, чтобы получить шесть рисунков без установки пакетов.
 
 [Метод и шаблон запроса](plugins/cartoon-studio/skills/cartoon-studio/references/first-snow.md) · [Рисунок, код и проверка поз](plugins/cartoon-studio/skills/cartoon-studio/examples/first-snow) · [Скачать исходники из main](https://github.com/skullkon/cartoon-studio/archive/refs/heads/main.zip)
 
 > $cartoon-studio В стиле «Первого снега» покажи, как часовщик раскрывает ладонь и выпускает бабочку. Подготовь статичную иллюстрацию героя по моему референсу, поставь жест кодом и покажи лист поз.
+
+## Последний экспресс
+
+<a href="https://skullkon.github.io/cartoon-studio/motion/express.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/motion/express-still.webp"><img src="docs/motion/express.webp" width="100%" alt="Последний экспресс. На мокром перроне героиня в красном шарфе уклоняется от удара и разворачивается между двумя противниками."></picture></a>
+
+<p align="center"><strong>Последний экспресс</strong> · 9,25 секунды · 24 fps · <a href="https://skullkon.github.io/cartoon-studio/motion/express.html">Полная сцена и замедление ¼×</a> · <a href="plugins/cartoon-studio/skills/cartoon-studio/examples/motion/express">Исходники</a></p>
+
+В «Последнем экспрессе» три героя делят один перрон. Откройте плеер, включите звук и выберите **«Разворот»**. Стрелками сравните кадры 65 и 66. Подошва ещё на месте, а голова уже отлетает назад.
 
 ## Кто первым скрыл испуг?
 
